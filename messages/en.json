@@ -1,0 +1,17 @@
+{
+  "Metadata": {
+    "title": "Future Buds Academy",
+    "description": "Internal development preview for the website foundation."
+  },
+  "Foundation": {
+    "title": "Future Buds Academy",
+    "description": "Temporary development preview for testing language, text direction and appearance before design approval.",
+    "language": "Choose language"
+  },
+  "Theme": {
+    "label": "Appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  }
+}

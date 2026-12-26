@@ -39,7 +39,7 @@ Use a **modular monolith**: one Next.js application with internally isolated fea
 | Tailwind CSS and semantic CSS variables | Responsive layout, reusable theme tokens, RTL/LTR support. |
 | shadcn/ui | Selected accessible primitives, primarily in admin; customize appearance. |
 | next-intl | Localized routing, interface messages and formatting. |
-| next-themes or equivalent | Device-aware persisted theme; exact library/SSR behavior verified during setup. |
+| Custom Theme Provider | SSR-compatible light, dark, and system themes with persisted preferences and system preference synchronization. |
 | Zod + React Hook Form | Server validation contracts and client form UX; server remains authoritative. |
 | MySQL + Prisma | Relational model and typed data access; validate actual server flavor/version and ORM compatibility. |
 | Auth.js or compatible supported auth library | Admin session management; no public sign-up. |

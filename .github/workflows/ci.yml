@@ -41,6 +41,9 @@ jobs:
       - name: Run TypeScript checks
         run: npm run typecheck
 
+      - name: Run unit tests
+        run: npm test
+
       - name: Security audit
         run: npm audit --audit-level=high
 

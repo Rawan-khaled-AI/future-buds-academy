@@ -275,6 +275,8 @@ model Media {
   courses         Course[]
   teachers        Teacher[]
   blockReferences MediaReference[]
+  payload         MediaPayload?
+  logoReferences  MediaStorageState[]
 }
 
 model MediaReference {
@@ -486,4 +488,22 @@ model RateLimitBucket {
 
   @@id([scope, keyHash, windowStart])
   @@index([expiresAt])
+}
+
+model MediaPayload {
+  mediaId String @id @db.VarChar(30)
+  data    Bytes  @db.MediumBlob
+  sha256  String @db.Char(64)
+
+  media Media @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+}
+
+// Singleton row serializes quota-changing writes and owns the approved logo.
+model MediaStorageState {
+  id     Int     @id
+  logoId String? @db.VarChar(30)
+
+  logo Media? @relation(fields: [logoId], references: [id], onDelete: Restrict)
+
+  @@index([logoId])
 }

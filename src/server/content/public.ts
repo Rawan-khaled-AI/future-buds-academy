@@ -1,6 +1,7 @@
 import "server-only";
 
 import { getDatabase } from "@/server/database/client";
+import { mediaSelect, publicImage } from "@/server/media/projection";
 import type { Prisma } from "@/generated/prisma/client";
 import { contactSchema, socialSchema, type PublicCourseQuery, type Paging } from "./schemas";
 
@@ -60,7 +61,7 @@ export async function listPublicCourses(query: PublicCourseQuery) {
   const records = await db.course.findMany({
     where, ...bounds(query), orderBy: order,
     include: {
-      translations: true,
+      translations: true, image: {select: mediaSelect},
       subjects: { include: { subject: true } },
       stages: { include: { stage: true, grades: { include: { grade: true } } } },
       teachers: { where: { teacher: { status: "PUBLISHED" } }, include: { teacher: {
@@ -72,7 +73,7 @@ export async function listPublicCourses(query: PublicCourseQuery) {
     const translation = record.translations.find((item) => item.locale === query.locale);
     if (!translation) return [];
     return [{
-      id: record.id, slug: translation.slug, title: translation.title, description: translation.description,
+      id: record.id, image: publicImage(record.image, query.locale), slug: translation.slug, title: translation.title, description: translation.description,
       duration: translation.durationText, schedule: translation.scheduleText, studyMode: translation.studyModeText,
       alternateSlugs: Object.fromEntries(record.translations.map((item) => [item.locale, item.slug])),
       ...(record.showPrice && record.price !== null && record.currency
@@ -97,9 +98,9 @@ export async function listPublicTeachers(locale: Locale, query: Paging) {
     some: { locale, ...(query.q ? { name: { contains: query.q } } : {}) },
   } };
   const records = await db.teacher.findMany({ where, ...bounds(query), orderBy: order,
-    include: { translations: { where: { locale } } } });
+    include: { translations: { where: { locale } }, image: {select: mediaSelect} } });
   return { items: records.flatMap((row) => row.translations.map((item) => ({
-    id: row.id, name: item.name, specialization: item.specialization, bio: item.bio,
+    id: row.id, image: publicImage(row.image, locale), name: item.name, specialization: item.specialization, bio: item.bio,
     qualifications: item.qualifications, experience: item.experienceText,
   }))), total: await db.teacher.count({ where }) };
 }
@@ -118,10 +119,15 @@ export async function listPublicReviews(locale: Locale, query: Paging) {
 export async function listPublicPage(locale: Locale, pageKey: string) {
   const records = await getDatabase().pageBlock.findMany({
     where: { enabled: true, pageKey, translations: { some: { locale } } },
-    orderBy: order, take: 20, include: { translations: { where: { locale } } },
+    orderBy: order, take: 20, include: { translations: { where: { locale } },
+      mediaReferences: {orderBy: {slot: "asc"}, include: {media: {select: mediaSelect}}} },
   });
   return records.flatMap((row) => row.translations.map((item) => ({
     blockKey: row.blockKey, heading: item.heading, text: item.text,
+    images: row.mediaReferences.flatMap(ref => {
+      const descriptor = publicImage(ref.media, locale);
+      return descriptor ? [{slot: ref.slot, ...descriptor}] : [];
+    }),
   })));
 }
 

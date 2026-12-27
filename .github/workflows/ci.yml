@@ -18,7 +18,7 @@ jobs:
   quality-checks:
     name: Quality Checks
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
@@ -35,6 +35,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Validate Prisma schema
+        run: npm run db:validate
+
+      - name: Generate Prisma Client
+        run: npm run db:generate
+
       - name: Run ESLint
         run: npm run lint
 
@@ -49,4 +55,45 @@ jobs:
 
       - name: Build application
         run: npm run build
-        
+
+      - name: Prepare isolated database environment
+        run: |
+          node --input-type=module <<'NODE'
+          import { randomBytes } from "node:crypto";
+          import { writeFileSync } from "node:fs";
+
+          const root = randomBytes(24).toString("hex");
+          const password = randomBytes(24).toString("hex");
+
+          const environment = [
+            "APP_BASE_URL=http://localhost:3000",
+            `MYSQL_ROOT_PASSWORD=${root}`,
+            `MYSQL_PASSWORD=${password}`,
+            `DATABASE_URL=mysql://future_buds_app:${password}@127.0.0.1:3307/future_buds_dev`,
+            `SHADOW_DATABASE_URL=mysql://future_buds_app:${password}@127.0.0.1:3307/future_buds_shadow`
+          ].join("\n");
+
+          writeFileSync(".env", environment + "\n", {
+            mode: 0o600,
+            flag: "wx"
+          });
+          NODE
+
+      - name: Start MariaDB
+        run: docker compose up -d --wait --wait-timeout 240
+
+      - name: Apply database migrations
+        run: node scripts/db-local.mjs deploy
+
+      - name: Verify migration status
+        run: node scripts/db-local.mjs status
+
+      - name: Run database integration tests
+        run: node scripts/db-local.mjs test
+
+      - name: Stop test database
+        if: always()
+        run: |
+          if [ -f .env ]; then
+            docker compose down
+          fi

@@ -1,0 +1,489 @@
+// Future Buds Academy: V1 stable content and lead-management data model.
+// Administrative authentication schema targets Better Auth 1.7.32; no public accounts.
+// All user-facing validation and authorization must be enforced server-side.
+
+generator client {
+  provider               = "prisma-client"
+  output                 = "../src/generated/prisma"
+  moduleFormat           = "esm"
+  generatedFileExtension = "ts"
+  importFileExtension    = "ts"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Locale {
+  ar
+  en
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum RequestStatus {
+  NEW
+  CONTACTED
+}
+
+enum ConsentActor {
+  GUARDIAN
+  ADULT_LEARNER
+}
+
+enum RateLimitScope {
+  REGISTRATION
+  INQUIRY
+  LOGIN
+}
+
+enum MessagePurpose {
+  PUBLIC_CONTACT
+  REGISTRATION_FOLLOWUP
+  INQUIRY_FOLLOWUP
+}
+
+model EducationStage {
+  id        String  @id @default(cuid()) @db.VarChar(30)
+  code      String  @unique @db.VarChar(64)
+  nameAr    String  @db.VarChar(120)
+  nameEn    String  @db.VarChar(120)
+  sortOrder Int     @default(0)
+  active    Boolean @default(true)
+
+  grades        Grade[]
+  courses       CourseStage[]
+  registrations Registration[]
+
+  @@index([active, sortOrder])
+}
+
+model Grade {
+  id        String  @id @default(cuid()) @db.VarChar(30)
+  stageId   String  @db.VarChar(30)
+  code      String  @db.VarChar(64)
+  nameAr    String  @db.VarChar(120)
+  nameEn    String  @db.VarChar(120)
+  sortOrder Int     @default(0)
+  active    Boolean @default(true)
+
+  stage         EducationStage @relation(fields: [stageId], references: [id], onDelete: Restrict)
+  courses       CourseGrade[]
+  registrations Registration[]
+
+  @@unique([stageId, code])
+  @@unique([stageId, id])
+  @@index([stageId, active, sortOrder])
+}
+
+model Subject {
+  id     String  @id @default(cuid()) @db.VarChar(30)
+  code   String  @unique @db.VarChar(64)
+  nameAr String  @db.VarChar(120)
+  nameEn String  @db.VarChar(120)
+  active Boolean @default(true)
+
+  courses CourseSubject[]
+}
+
+model Course {
+  id        String        @id @default(cuid()) @db.VarChar(30)
+  status    ContentStatus @default(DRAFT)
+  price     Decimal?      @db.Decimal(12, 2)
+  currency  String?       @db.Char(3)
+  showPrice Boolean       @default(false)
+  imageId   String?       @db.VarChar(30)
+  ageMin    Int?
+  ageMax    Int?
+  sortOrder Int           @default(0)
+  createdAt DateTime      @default(now()) @db.DateTime(3)
+  updatedAt DateTime      @updatedAt @db.DateTime(3)
+
+  image         Media?              @relation(fields: [imageId], references: [id], onDelete: Restrict)
+  translations  CourseTranslation[]
+  subjects      CourseSubject[]
+  stages        CourseStage[]
+  teachers      CourseTeacher[]
+  registrations Registration[]
+
+  @@index([status, sortOrder, id])
+  @@index([imageId])
+}
+
+model CourseTranslation {
+  courseId      String  @db.VarChar(30)
+  locale        Locale
+  slug          String  @db.VarChar(160)
+  title         String  @db.VarChar(200)
+  description   String? @db.Text
+  durationText  String? @db.VarChar(250)
+  scheduleText  String? @db.VarChar(250)
+  studyModeText String? @db.VarChar(250)
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@id([courseId, locale])
+  @@unique([locale, slug])
+}
+
+model CourseSubject {
+  courseId  String @db.VarChar(30)
+  subjectId String @db.VarChar(30)
+
+  course  Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+
+  @@id([courseId, subjectId])
+  @@index([subjectId, courseId])
+}
+
+model CourseStage {
+  courseId String @db.VarChar(30)
+  stageId  String @db.VarChar(30)
+
+  course Course         @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  stage  EducationStage @relation(fields: [stageId], references: [id], onDelete: Restrict)
+  grades CourseGrade[]
+
+  @@id([courseId, stageId])
+  @@index([stageId, courseId])
+}
+
+model CourseGrade {
+  courseId String @db.VarChar(30)
+  stageId  String @db.VarChar(30)
+  gradeId  String @db.VarChar(30)
+
+  courseStage CourseStage @relation(fields: [courseId, stageId], references: [courseId, stageId], onDelete: Cascade, onUpdate: Restrict)
+  grade       Grade       @relation(fields: [stageId, gradeId], references: [stageId, id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@id([courseId, gradeId])
+  @@index([courseId, stageId])
+  @@index([stageId, gradeId])
+  @@index([gradeId, courseId])
+}
+
+model Teacher {
+  id        String        @id @default(cuid()) @db.VarChar(30)
+  imageId   String?       @db.VarChar(30)
+  status    ContentStatus @default(DRAFT)
+  sortOrder Int           @default(0)
+  createdAt DateTime      @default(now()) @db.DateTime(3)
+  updatedAt DateTime      @updatedAt @db.DateTime(3)
+
+  image        Media?               @relation(fields: [imageId], references: [id], onDelete: Restrict)
+  translations TeacherTranslation[]
+  courses      CourseTeacher[]
+
+  @@index([status, sortOrder, id])
+  @@index([imageId])
+}
+
+model TeacherTranslation {
+  teacherId      String  @db.VarChar(30)
+  locale         Locale
+  name           String  @db.VarChar(180)
+  specialization String? @db.VarChar(250)
+  bio            String? @db.Text
+  qualifications String? @db.Text
+  experienceText String? @db.VarChar(250)
+
+  teacher Teacher @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+
+  @@id([teacherId, locale])
+}
+
+model CourseTeacher {
+  courseId  String @db.VarChar(30)
+  teacherId String @db.VarChar(30)
+
+  course  Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  teacher Teacher @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+
+  @@id([courseId, teacherId])
+  @@index([teacherId, courseId])
+}
+
+model Testimonial {
+  id                  String        @id @default(cuid()) @db.VarChar(30)
+  approvedFirstName   String?       @db.VarChar(100)
+  permissionConfirmed Boolean       @default(false)
+  status              ContentStatus @default(DRAFT)
+  sortOrder           Int           @default(0)
+  createdAt           DateTime      @default(now()) @db.DateTime(3)
+  updatedAt           DateTime      @updatedAt @db.DateTime(3)
+
+  translations TestimonialTranslation[]
+
+  @@index([status, sortOrder, id])
+}
+
+model TestimonialTranslation {
+  testimonialId String @db.VarChar(30)
+  locale        Locale
+  text          String @db.Text
+
+  testimonial Testimonial @relation(fields: [testimonialId], references: [id], onDelete: Cascade)
+
+  @@id([testimonialId, locale])
+}
+
+model PageBlock {
+  id        String   @id @default(cuid()) @db.VarChar(30)
+  pageKey   String   @db.VarChar(64)
+  blockKey  String   @db.VarChar(64)
+  enabled   Boolean  @default(false)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now()) @db.DateTime(3)
+  updatedAt DateTime @updatedAt @db.DateTime(3)
+
+  translations    PageBlockTranslation[]
+  mediaReferences MediaReference[]
+
+  @@unique([pageKey, blockKey])
+  @@index([pageKey, enabled, sortOrder])
+}
+
+model PageBlockTranslation {
+  blockId String  @db.VarChar(30)
+  locale  Locale
+  heading String? @db.VarChar(250)
+  text    String? @db.Text
+  ctaData Json?
+
+  block PageBlock @relation(fields: [blockId], references: [id], onDelete: Cascade)
+
+  @@id([blockId, locale])
+}
+
+model Media {
+  id         String   @id @default(cuid()) @db.VarChar(30)
+  storageKey String   @unique @db.VarChar(191)
+  driver     String   @db.VarChar(32)
+  mimeType   String   @db.VarChar(80)
+  bytes      Int
+  width      Int
+  height     Int
+  altAr      String?  @db.VarChar(250)
+  altEn      String?  @db.VarChar(250)
+  createdAt  DateTime @default(now()) @db.DateTime(3)
+
+  courses         Course[]
+  teachers        Teacher[]
+  blockReferences MediaReference[]
+}
+
+model MediaReference {
+  mediaId String @db.VarChar(30)
+  blockId String @db.VarChar(30)
+  slot    String @db.VarChar(64)
+
+  media Media     @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+  block PageBlock @relation(fields: [blockId], references: [id], onDelete: Cascade)
+
+  @@id([blockId, slot])
+  @@index([mediaId])
+}
+
+model Registration {
+  id                   String        @id @default(cuid()) @db.VarChar(30)
+  requestToken         String        @unique @db.VarChar(64)
+  studentName          String        @db.VarChar(160)
+  // Exactly one age representation must be accepted by the final service.
+  // The UI choice is pending; never collect both or a date of birth.
+  ageYears             Int?
+  ageGroup             String?       @db.VarChar(40)
+  stageId              String        @db.VarChar(30)
+  gradeId              String?       @db.VarChar(30)
+  guardianName         String?       @db.VarChar(160)
+  guardianPhone        String?       @db.VarChar(20)
+  whatsappPhone        String        @db.VarChar(20)
+  notes                String?       @db.VarChar(1000)
+  courseId             String?       @db.VarChar(30)
+  stageLabelSnapshot   String        @db.VarChar(120)
+  gradeLabelSnapshot   String?       @db.VarChar(120)
+  courseLabelSnapshot  String?       @db.VarChar(200)
+  subjectLabelSnapshot String?       @db.VarChar(250)
+  locale               Locale
+  consentVersion       String        @db.VarChar(64)
+  consentActor         ConsentActor
+  consentAt            DateTime      @db.DateTime(3)
+  status               RequestStatus @default(NEW)
+  createdAt            DateTime      @default(now()) @db.DateTime(3)
+  updatedAt            DateTime      @updatedAt @db.DateTime(3)
+
+  policy PrivacyPolicyVersion @relation(fields: [consentVersion, locale], references: [version, locale], onDelete: Restrict, onUpdate: Restrict)
+  stage  EducationStage       @relation(fields: [stageId], references: [id], onDelete: Restrict)
+  grade  Grade?               @relation(fields: [stageId, gradeId], references: [stageId, id], onDelete: Restrict, onUpdate: Restrict)
+  course Course?              @relation(fields: [courseId], references: [id], onDelete: Restrict)
+
+  @@index([status, createdAt, id])
+  @@index([createdAt, id])
+  @@index([stageId])
+  @@index([stageId, gradeId])
+  @@index([courseId])
+  @@index([consentVersion, locale])
+}
+
+model Inquiry {
+  id            String        @id @default(cuid()) @db.VarChar(30)
+  requestToken  String        @unique @db.VarChar(64)
+  name          String        @db.VarChar(160)
+  topic         String        @db.VarChar(200)
+  message       String        @db.Text
+  phone         String?       @db.VarChar(20)
+  whatsappPhone String?       @db.VarChar(20)
+  locale        Locale
+  status        RequestStatus @default(NEW)
+  createdAt     DateTime      @default(now()) @db.DateTime(3)
+  updatedAt     DateTime      @updatedAt @db.DateTime(3)
+
+  @@index([status, createdAt, id])
+  @@index([createdAt, id])
+}
+
+model SiteSetting {
+  key       String   @id @db.VarChar(64)
+  value     Json
+  updatedAt DateTime @updatedAt @db.DateTime(3)
+}
+
+model SocialLink {
+  id        String  @id @default(cuid()) @db.VarChar(30)
+  platform  String  @unique @db.VarChar(64)
+  url       String  @db.VarChar(1024)
+  enabled   Boolean @default(false)
+  sortOrder Int     @default(0)
+
+  @@index([enabled, sortOrder])
+}
+
+model MessageTemplate {
+  id        String         @id @default(cuid()) @db.VarChar(30)
+  purpose   MessagePurpose
+  locale    Locale
+  content   String         @db.Text
+  updatedAt DateTime       @updatedAt @db.DateTime(3)
+
+  @@unique([purpose, locale])
+}
+
+// Immutable localized consent copy after publication. A new edit creates a new version.
+model PrivacyPolicyVersion {
+  version             String    @db.VarChar(64)
+  locale              Locale
+  policyText          String    @db.Text
+  guardianConsentText String    @db.Text
+  adultConsentText    String?   @db.Text
+  publishedAt         DateTime? @db.DateTime(3)
+  createdAt           DateTime  @default(now()) @db.DateTime(3)
+
+  registrations Registration[]
+
+  @@id([version, locale])
+  @@index([locale, publishedAt])
+}
+
+// Better Auth's core tables (credential authentication for the sole administrator).
+// The auth library creates identifiers; no public sign-up or social providers.
+model User {
+  id            String   @id @db.VarChar(64)
+  name          String   @db.VarChar(191)
+  email         String   @unique @db.VarChar(254)
+  emailVerified Boolean  @default(false)
+  image         String?  @db.Text
+  isActive      Boolean  @default(false)
+  createdAt     DateTime @default(now()) @db.DateTime(3)
+  updatedAt     DateTime @updatedAt @db.DateTime(3)
+
+  sessions    Session[]
+  accounts    Account[]
+  auditEvents AuditEvent[]
+
+  @@map("admin_users")
+}
+
+model Session {
+  id        String   @id @db.VarChar(64)
+  expiresAt DateTime @db.DateTime(3)
+  token     String   @unique @db.VarChar(191)
+  createdAt DateTime @default(now()) @db.DateTime(3)
+  updatedAt DateTime @updatedAt @db.DateTime(3)
+  ipAddress String?  @db.VarChar(64)
+  userAgent String?  @db.Text
+  userId    String   @db.VarChar(64)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("admin_sessions")
+}
+
+model Account {
+  id                    String    @id @db.VarChar(64)
+  accountId             String    @db.VarChar(191)
+  providerId            String    @db.VarChar(64)
+  userId                String    @db.VarChar(64)
+  accessToken           String?   @db.Text
+  refreshToken          String?   @db.Text
+  idToken               String?   @db.Text
+  accessTokenExpiresAt  DateTime? @db.DateTime(3)
+  refreshTokenExpiresAt DateTime? @db.DateTime(3)
+  scope                 String?   @db.Text
+  password              String?   @db.Text
+  createdAt             DateTime  @default(now()) @db.DateTime(3)
+  updatedAt             DateTime  @updatedAt @db.DateTime(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+  @@map("admin_accounts")
+}
+
+model Verification {
+  id         String   @id @db.VarChar(64)
+  identifier String   @db.VarChar(191)
+  value      String   @db.Text
+  expiresAt  DateTime @db.DateTime(3)
+  createdAt  DateTime @default(now()) @db.DateTime(3)
+  updatedAt  DateTime @updatedAt @db.DateTime(3)
+
+  @@index([identifier])
+  @@index([expiresAt])
+  @@map("admin_verifications")
+}
+
+// Audit references only server-controlled ids and operation codes, never notes,
+// request bodies, names, phone numbers, secrets or session tokens.
+model AuditEvent {
+  id         String   @id @default(cuid()) @db.VarChar(30)
+  actorId    String   @db.VarChar(64)
+  action     String   @db.VarChar(64)
+  entityType String   @db.VarChar(64)
+  entityId   String?  @db.VarChar(64)
+  createdAt  DateTime @default(now()) @db.DateTime(3)
+
+  actor User @relation(fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([actorId, createdAt])
+  @@index([entityType, entityId, createdAt])
+  @@index([createdAt])
+}
+
+// Database-backed fixed-window counters. keyHash is keyed HMAC, not a raw IP.
+model RateLimitBucket {
+  scope       RateLimitScope
+  keyHash     String         @db.Char(64)
+  windowStart DateTime       @db.DateTime(3)
+  count       Int            @default(0)
+  expiresAt   DateTime       @db.DateTime(3)
+
+  @@id([scope, keyHash, windowStart])
+  @@index([expiresAt])
+}

@@ -1,5 +1,6 @@
 import "server-only";
 
+import { academyWhatsAppPhone } from "@/server/config/academy";
 import { getDatabase } from "@/server/database/client";
 import { mediaSelect, publicImage } from "@/server/media/projection";
 import type { Prisma } from "@/generated/prisma/client";
@@ -141,7 +142,7 @@ export async function getPublicContact(locale: Locale) {
   return {
     contact: parsed.success ? {
       name: locale === "ar" ? parsed.data.academyNameAr : parsed.data.academyNameEn,
-      phone: parsed.data.officialPhone, whatsapp: parsed.data.whatsappPhone,
+      phone: parsed.data.officialPhone, whatsapp: academyWhatsAppPhone(),
       email: parsed.data.email, hours: parsed.data.hours[locale],
     } : null,
     socials: socials.flatMap((row) => {

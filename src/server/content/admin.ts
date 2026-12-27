@@ -177,6 +177,8 @@ export async function saveAdminContent(actorId: string, resource: Resource, id: 
       case "pages": savedId = await savePage(tx, id, input); break;
       case "settings": {
         const value = parse(contactSchema, input);
+        // Legacy JSON is retained for schema compatibility, but never controls the official number.
+        requireValid(value.whatsappPhone === null);
         const key = "academy-contact";
         if (id) {
           requireValid(id === key);

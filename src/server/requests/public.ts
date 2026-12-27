@@ -2,7 +2,7 @@ import "server-only";
 import { getDatabase } from "@/server/database/client";
 import { Prisma } from "@/generated/prisma/client";
 import { AppError } from "@/lib/app-error";
-import { getPublicContact } from "@/server/content/public";
+import { academyWhatsAppPhone } from "@/server/config/academy";
 import { consumeRequestAttempt } from "./limits";
 import { buildWhatsAppLink } from "./whatsapp";
 import { validTemplate, type RegistrationInput, type InquiryInput } from "./schemas";
@@ -18,12 +18,13 @@ export async function currentPrivacy(locale: Locale) {
   });
 }
 export async function publicWhatsApp(locale: Locale) {
-  const {contact} = await getPublicContact(locale);
+  const phone = academyWhatsAppPhone();
+  if (!phone) return {url: null};
   const template = await getDatabase().messageTemplate.findUnique({
     where: {purpose_locale: {purpose: "PUBLIC_CONTACT", locale}},
   });
-  return {url: contact?.whatsapp && template && validTemplate("PUBLIC_CONTACT", template.content)
-    ? buildWhatsAppLink(contact.whatsapp, template.content) : null};
+  return {url: template && validTemplate("PUBLIC_CONTACT", template.content)
+    ? buildWhatsAppLink(phone, template.content) : null};
 }
 
 function ageRange(input: RegistrationInput): [number, number] {

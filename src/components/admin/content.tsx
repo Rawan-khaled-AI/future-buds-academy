@@ -19,7 +19,7 @@ export function ContentManager({locale,resource}:{locale:Locale;resource:Resourc
   const [page,setPage]=useState(1),[draft,setDraft]=useState(""),[q,setQ]=useState(""),[editing,setEditing]=useState<Row|null|undefined>(undefined),[savedNotice,setSavedNotice]=useState(false);
   const load=useCallback(()=>adminRequest<ListResult>(path+"?"+new URLSearchParams({page:String(page),limit:String(limit),q})),[path,page,q]);
   const listing=useLoad(load,locale);
-  return <div className="ad-stack">{savedNotice&&<p role="status" className="ad-success">{t(locale,"تم الحفظ بنجاح.","Saved successfully.")}</p>}<Panel><div className="ad-panel-head">
+  return <div className="ad-stack">{savedNotice&&<p role="status" className="ad-success">{t(locale,"تم الحفظ بنجاح.","Saved successfully.")}</p>}<Panel>{resource==="settings"&&<p className="ad-muted">{t(locale,"رقم واتساب الرسمي ثابت ويُضبط في إعدادات السيرفر فقط.","The official WhatsApp number is fixed in server configuration.")}</p>}<div className="ad-panel-head">
     <form method="post" className="ad-toolbar" onSubmit={e=>{e.preventDefault();setPage(1);setQ(draft.trim());listing.refresh();setEditing(undefined);}}>
       {resource!=="settings"&&<><label>{t(locale,"بحث","Search")}<input maxLength={100} value={draft} onChange={e=>setDraft(e.target.value)}/></label><button>{t(locale,"بحث","Search")}</button></>}
     </form><button className="ad-primary" disabled={listing.loading||(resource==="settings"&&!!listing.data?.total)} onClick={()=>setEditing(null)}>{t(locale,"إضافة","Add")} +</button>

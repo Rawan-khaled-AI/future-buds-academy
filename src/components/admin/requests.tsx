@@ -53,7 +53,7 @@ function RequestDetail({locale,row,resource,close,changed}:{locale:Locale;row:Ro
       {url&&<a className="ad-button ad-primary" href={url} target="_blank" rel="noopener noreferrer">{t(locale,"فتح واتساب","Open WhatsApp")}</a>}
       {linkChecked&&!url&&<span className="ad-muted">{t(locale,"لم يتم إعداد الرسالة أو لا يوجد رقم صالح.","No configured message or valid number.")}</span>}
     </div>
-    <p className="ad-muted">{t(locale,"فتح واتساب لا يعني إرسال الرسالة. حددي الحالة بعد التواصل الفعلي.","Opening WhatsApp does not send the message. Update status after contacting.")}</p>
+    <p className="ad-muted">{t(locale,"افتحي واتساب بحساب الأكاديمية الرسمي. فتح الرابط لا يرسل الرسالة ولا يحدد حساب المرسل؛ حددي الحالة بعد التواصل الفعلي.","Use the official academy WhatsApp account. Opening the link neither sends a message nor selects the sender account. Update status after contacting.")}</p>
     <div className="ad-danger-zone"><label className="ad-check"><input type="checkbox" checked={confirm} onChange={e=>setConfirm(e.target.checked)}/>{t(locale,"أؤكد حذف هذا الطلب نهائيًا من البيانات الحالية.","I confirm permanent deletion of this record from the live database.")}</label><button className="ad-danger" disabled={!confirm||action.busy} onClick={()=>void action.run(async()=>{await sendJson(path,{action:"delete",id,confirmed:true});changed();})}>{t(locale,"حذف الطلب","Delete request")}</button></div>
     <Feedback {...action}/>
   </Panel>;

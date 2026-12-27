@@ -1,0 +1,28 @@
+/* Temporary functional layout: no approved brand, typography, animation or design tokens. */
+.fp-shell {width:100%;max-width:76rem;margin-inline:auto;padding:1rem;overflow-wrap:anywhere}
+.fp-header,.fp-footer {display:flex;flex-wrap:wrap;align-items:center;gap:1rem;padding-block:1rem;border-block-end:1px solid currentColor}
+.fp-footer{border-block-end:0;border-block-start:1px solid currentColor;margin-block-start:2rem}
+.fp-header .fp-image{max-width:6rem;max-height:4rem;object-fit:contain}
+.fp-main {min-width:0;padding-block:1rem;min-height:45vh}
+.fp-shell h1 {font-size:1.65rem;font-weight:700;margin-block:1rem}
+.fp-shell h2 {font-size:1.2rem;font-weight:600;margin-block:.75rem}
+.fp-shell section,.fp-shell article,.fp-shell figure {margin-block:1rem}
+.fp-shell a {text-decoration:underline;text-underline-offset:3px}
+.fp-row {display:flex;align-items:center;flex-wrap:wrap;gap:.85rem}
+.fp-shell p,.fp-shell dd {margin-block:.5rem}
+.fp-copy {white-space:pre-wrap}
+.fp-image {max-width:100%;height:auto;max-height:24rem;object-fit:contain}
+.fp-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;list-style:none;padding:0}
+.fp-list>li {min-width:0;border:1px solid currentColor;padding:1rem}
+.fp-form {display:grid;gap:1rem;max-width:42rem;margin-block:1rem}
+.fp-form fieldset {display:grid;gap:1rem;min-width:0;padding:1rem;border:1px solid currentColor}
+.fp-form label {display:grid;gap:.4rem}
+.fp-form input:not([type=checkbox]),.fp-form select,.fp-form textarea {width:100%;min-width:0;border:1px solid currentColor;border-radius:4px;padding:.6rem;background:var(--background);color:var(--foreground);min-height:44px}
+.fp-shell button {padding:.6rem 1rem;border:1px solid currentColor;min-height:44px;border-radius:4px}
+.fp-shell button:disabled {opacity:.55;cursor:not-allowed}
+.fp-form input[type=checkbox] {width:1.15rem;height:1.15rem;flex:none;margin-block-start:.2rem}
+.fp-form .fp-check{display:flex;align-items:flex-start;gap:.6rem}
+.fp-shell :focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.fp-skip {position:absolute;inset-inline-start:1rem;top:-8rem;background:var(--background);color:var(--foreground);z-index:20;padding:.75rem}
+.fp-skip:focus {top:1rem}
+.fp-shell dt {font-weight:600}

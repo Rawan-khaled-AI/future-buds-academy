@@ -217,7 +217,11 @@ model Testimonial {
   createdAt           DateTime      @default(now()) @db.DateTime(3)
   updatedAt           DateTime      @updatedAt @db.DateTime(3)
 
+  imageId String? @db.VarChar(30)
+  image Media? @relation(fields: [imageId], references: [id], onDelete: Restrict)
   translations TestimonialTranslation[]
+
+  @@index([imageId])
 
   @@index([status, sortOrder, id])
 }
@@ -274,6 +278,7 @@ model Media {
 
   courses         Course[]
   teachers        Teacher[]
+  testimonials    Testimonial[]
   blockReferences MediaReference[]
   payload         MediaPayload?
   logoReferences  MediaStorageState[]

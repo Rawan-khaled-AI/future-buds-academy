@@ -1,0 +1,16 @@
+{
+  "version": "local-preview-v1",
+  "approved": true,
+  "translations": {
+    "ar": {
+      "policyText": "سياسة الخصوصية\n\nفي أكاديمية براعم المستقبل أون لاين، بنحترم خصوصية طلابنا وأولياء أمورهم، وبنلتزم بحماية البيانات اللي بتوصلنا من خلال نموذج التسجيل على الموقع.\n\n1. البيانات اللي بنجمعها\nاسم الطالب، المرحلة الدراسية، المادة المطلوبة، اسم ولي الأمر، ورقم الواتساب للتواصل.\n\n2. سبب جمع البيانات\nبنستخدم البيانات دي فقط عشان نتواصل مع ولي الأمر، ونأكد طلب التسجيل، ونحدد موعد الحصة التجريبية والحصص الدراسية، ونتابع مستوى الطالب.\n\n3. الجهة المسؤولة عن الاطلاع والحفظ\nالجهة المسؤولة الوحيدة عن الاطلاع على البيانات وحفظها هي إدارة أكاديمية براعم المستقبل أون لاين، وفريق التسجيل والمتابعة التابع لها فقط.\nلا يتم بيع البيانات أو مشاركتها أو إرسالها لأي جهة خارجية أو طرف ثالث.\n\n4. حفظ البيانات\nيتم حفظ البيانات في مكان آمن، ولا يطلع عليها إلا المسؤولون عن التسجيل والمتابعة، ويحق لولي الأمر في أي وقت طلب تعديل بياناته أو حذفها بالتواصل معنا على واتساب: +201037631136\n\n5. التواصل\nبالتسجيل في الموقع، يوافق ولي الأمر على تواصل الأكاديمية معه عبر الواتساب أو الاتصال، بخصوص التسجيل والحصص والمتابعة فقط.",
+      "guardianConsentText": "أوافق، بصفتي ولي أمر الطالب، على إرسال البيانات المذكورة إلى أكاديمية براعم المستقبل أون لاين، وعلى تواصل الأكاديمية معي عبر الواتساب بخصوص التسجيل والحصص، وأقر بأنني اطلعت على سياسة الخصوصية.",
+      "adultConsentText": null
+    },
+    "en": {
+      "policyText": "Privacy Policy\n\nAt Future Buds Academy Online, we respect the privacy of our students and their guardians, and we are committed to protecting the information we receive through the website registration form.\n\n1. Information we collect\nStudent name, educational stage, requested subject, guardian's name, and WhatsApp contact number.\n\n2. Why we collect information\nWe use this information only to contact the guardian, confirm the registration request, arrange the trial lesson and regular lessons, and follow up on the student's progress.\n\n3. Who is responsible for access and storage\nOnly the management of Future Buds Academy Online and its registration and follow-up team are responsible for accessing and storing the information.\nThe information is not sold, shared or sent to any external organisation or third party.\n\n4. Information storage\nInformation is kept in a secure place and accessed only by those responsible for registration and follow-up. The guardian may request correction or deletion of their information at any time by contacting us on WhatsApp: +201037631136.\n\n5. Communication\nBy registering on the website, the guardian agrees that the academy may contact them via WhatsApp or telephone regarding registration, lessons and follow-up only.",
+      "guardianConsentText": "I agree, as the student's guardian, to send the information provided to Future Buds Academy Online and to be contacted by the academy via WhatsApp regarding registration and lessons. I confirm that I have read the Privacy Policy.",
+      "adultConsentText": null
+    }
+  }
+}

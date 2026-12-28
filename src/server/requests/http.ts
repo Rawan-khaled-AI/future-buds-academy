@@ -1,5 +1,6 @@
 import "server-only";
 import { z } from "zod";
+import { isFixedRequestConfig } from "@/lib/admin/edit-policy";
 import { AppError } from "@/lib/app-error";
 import { requireAdmin } from "@/server/auth/guard";
 import { getAuthConfiguration } from "@/server/auth/config";
@@ -8,7 +9,7 @@ import { toDatabaseError } from "@/server/database/errors";
 import { idSchema, localeSchema } from "@/server/content/schemas";
 import { registrationSchema, inquirySchema, searchSchema } from "./schemas";
 import { currentPrivacy, publicWhatsApp, submitRegistration, submitInquiry } from "./public";
-import { listRequests, mutateRequest, overview, listTemplates, saveTemplate, listPolicies, publishPolicy } from "./admin";
+import { listRequests, mutateRequest, overview, listTemplates, listPolicies } from "./admin";
 
 function parse<T>(schema: z.ZodType<T>, value: unknown): T {
   const result = schema.safeParse(value);
@@ -101,9 +102,8 @@ export async function handleAdminRequest(request: Request, resource: string) {
     if (request.method !== "POST") throw new AppError("NOT_FOUND");
     checkOrigin(request);
     parse(empty, query(request));
-    const body = await readJson(request, resource === "privacy" ? 128 * 1024 : 32 * 1024);
-    if (resource === "templates") return response(await saveTemplate(admin.id, body));
-    if (resource === "privacy") return response(await publishPolicy(admin.id, body), 201);
+    if (isFixedRequestConfig(resource)) throw new AppError("FORBIDDEN");
+    const body = await readJson(request, 32 * 1024);
     if (resource !== "registrations" && resource !== "inquiries") throw new AppError("NOT_FOUND");
     const {action} = parse(z.object({action: z.string()}), body);
     if (action === "search") return response(await listRequests(resource, parse(searchSchema, body)));

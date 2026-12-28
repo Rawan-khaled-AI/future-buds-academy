@@ -1,7 +1,8 @@
+import {isCatalogueAgeBand} from "./age-bands";
 export type Locale = "ar" | "en";
 export type Search = Record<string, string | string[] | undefined>;
 export type Label = {id:string;name:string};
-export type Stage = Label & {grades:Label[]};
+export type Stage = Label & {code?:string;grades:Label[]};
 export type Taxonomy = {stages:Stage[];subjects:Label[]};
 export type PublicImage = {url:string;width:number;height:number;alt:string};
 export type Policy = {version:string;locale:string;policyText:string;guardianConsentText:string;adultConsentText:string|null};
@@ -46,7 +47,9 @@ export function filterQuery(search:Search,taxonomy:Taxonomy) {
   const subjectId=taxonomy.subjects.find(s=>s.id===single(search.subjectId))?.id;
   const ageString=single(search.age);
   const age=/^\d{1,3}$/.test(ageString)&&matchesAge(Number(ageString))?Number(ageString):undefined;
-  return {q:single(search.q).trim().slice(0,100),stageId,gradeId,subjectId,age,page:pageNumber(search.page),limit:12};
+  const group=single(search.ageGroup);
+  const ageGroup=age===undefined&&isCatalogueAgeBand(group)?group:undefined;
+  return {q:single(search.q).trim().slice(0,100),stageId,gradeId,subjectId,age,...(ageGroup?{ageGroup}:{}),page:pageNumber(search.page),limit:12};
 }
 export function queryString(query:Record<string,string|number|undefined>) {
   const values=new URLSearchParams();

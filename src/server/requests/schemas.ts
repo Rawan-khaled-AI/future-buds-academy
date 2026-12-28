@@ -13,7 +13,7 @@ export const registrationSchema = z.object({
   ...base, studentName: text(160), ageYears: z.number().int().min(4).max(120).nullable().default(null),
   ageGroup: z.enum(ageGroups).nullable().default(null),
   stageId: idSchema, gradeId: idSchema.nullable().default(null), courseId: idSchema.nullable().default(null),
-  guardianName: nullableText(160), guardianPhone: optionalPhone, whatsappPhone: phoneSchema,
+  guardianName: nullableText(160), guardianPhone: phoneSchema, whatsappPhone: phoneSchema,
   notes: nullableText(1000), consentVersion: versionSchema,
   consentActor: z.enum(["GUARDIAN", "ADULT_LEARNER"]), consentAccepted: z.literal(true),
 }).strict().superRefine((v, ctx) => {
@@ -23,7 +23,7 @@ export const registrationSchema = z.object({
     ctx.addIssue({ code: "custom", path: ["consentActor"], message: "Guardian required for minors" });
 });
 export const inquirySchema = z.object({
-  ...base, name: text(160), topic: text(200), message: text(4000), phone: optionalPhone, whatsappPhone: optionalPhone,
+  ...base, name: text(160), topic: text(200), message: text(4000), phone: phoneSchema, whatsappPhone: optionalPhone,
 }).strict();
 
 export const requestStatus = z.enum(["NEW", "CONTACTED"]);

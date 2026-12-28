@@ -4,15 +4,20 @@ import {notFound} from "next/navigation";
 import {blocksData,courseList,teachersData,reviewsData,policyData,taxonomyData,courseData,shellData} from "@/server/public/read";
 import {isLocale,isSection,path,title,text,pageNumber,single,safeWhatsApp,type Search} from "@/lib/public/model";
 import {Blocks,CourseList,Empty,Media,Pagination} from "@/components/public/primitives";
+import {AboutPreview,Values,getBlock} from "@/components/public/home/sections";
 import {CourseFilters} from "@/components/public/course-filters";
+import {RequestLink} from "@/components/public/forms/request-modal";
+import {SocialLinks} from "@/components/public/layout/social-links";
 import {InquiryForm,RegistrationForm} from "@/components/public/request-forms";
 
 type Props={params:Promise<{locale:string;section:string}>;searchParams:Promise<Search>};
-export async function generateMetadata({params}:Props):Promise<Metadata>{
+export async function generateMetadata({params,searchParams}:Props):Promise<Metadata>{
   const {locale,section}=await params;if(!isLocale(locale)||!isSection(section))notFound();
-  return pageMetadata(locale,section,title(locale,section)+" | "+text(locale,"أكاديمية براعم المستقبل","Future Buds Academy"));
+  const search=await searchParams;
+  const variant=["q","stageId","gradeId","subjectId","age","ageGroup","page","inquiry"].some(k=>search[k]!==undefined);
+  return pageMetadata(locale,section,title(locale,section)+" | "+text(locale,"أكاديمية براعم المستقبل","Future Buds Academy"),null,variant);
 }
-export default async function SectionPage({params,searchParams}:Props){
+async function SectionContent({params,searchParams}:Props){
   const {locale,section}=await params;if(!isLocale(locale)||!isSection(section))notFound();
   const search=await searchParams;
   const heading=<h1>{title(locale,section)}</h1>;
@@ -28,7 +33,7 @@ export default async function SectionPage({params,searchParams}:Props){
   }
   const blocks=await blocksData(locale,section);
   const intro=<>{heading}<Blocks items={blocks}/></>;
-  if(section==="about")return <>{intro}{!blocks.length&&<Empty locale={locale}/>}</>;
+  if(section==="about")return <>{heading}<AboutPreview locale={locale} block={getBlock(blocks,"intro")} showLink={false}/><Values locale={locale} blocks={blocks}/><Blocks items={blocks.filter(b=>!["intro","vision","mission","goals"].includes(b.blockKey))}/>{!blocks.length&&<Empty locale={locale}/>}</>;
   if(section==="courses"){
     const {taxonomy,filters,items,total}=await courseList(locale,search);
     const {page,limit,...filter}=filters;
@@ -41,14 +46,14 @@ export default async function SectionPage({params,searchParams}:Props){
   }
   if(section==="reviews"){
     const {items,total}=await reviewsData(locale,page);
-    return <>{intro}{items.length?<ul className="fp-list">{items.map(r=><li key={r.id}><figure><blockquote className="fp-copy">{r.text}</blockquote>{r.firstName&&<figcaption>{r.firstName}</figcaption>}</figure></li>)}</ul>:<Empty locale={locale}/>}<Pagination locale={locale} base={path(locale,section)} page={page} limit={12} total={total}/></>;
+    return <>{intro}{items.length?<ul className="fp-list">{items.map(r=><li key={r.id}><figure className="review-content"><Media image={r.image}/><blockquote className="fp-copy">{r.text}</blockquote>{r.firstName&&<figcaption>{r.firstName}</figcaption>}</figure></li>)}</ul>:<Empty locale={locale}/>}<Pagination locale={locale} base={path(locale,section)} page={page} limit={12} total={total}/></>;
   }
   const [{contact,socials,url},policy]=await Promise.all([shellData(locale),policyData(locale)]);
   const whatsapp=safeWhatsApp(url);
-  return <>{intro}<section><h2>{text(locale,"بيانات التواصل","Contact details")}</h2>
-    {contact?.phone&&<p><a href={"tel:"+contact.phone} dir="ltr">{contact.phone}</a></p>}{contact?.email&&<p><a href={"mailto:"+contact.email}>{contact.email}</a></p>}{contact?.hours&&<p className="fp-copy">{contact.hours}</p>}
-    {whatsapp&&<p><a href={whatsapp} rel="noopener noreferrer" target="_blank">WhatsApp</a></p>}
-    {socials.length>0&&<ul>{socials.map(s=><li key={s.platform}><a href={s.url} rel="noopener noreferrer" target="_blank">{s.platform}</a></li>)}</ul>}
+  return <>{intro}<section className="contact-details"><h2>{text(locale,"بيانات التواصل","Contact details")}</h2>
+    <SocialLinks locale={locale} contact={contact} socials={socials} whatsapp={whatsapp}/>
     {!contact?.phone&&!contact?.email&&!whatsapp&&!socials.length&&<Empty locale={locale}/>}
-  </section><InquiryForm locale={locale} initialPolicy={policy}/></>;
+    <RequestLink locale={locale} kind="inquiry">{text(locale,"أرسل استفسارك","Send an inquiry")}</RequestLink>
+  </section>{single(search.inquiry)==="1"&&<section id="inquiry"><InquiryForm locale={locale} initialPolicy={policy}/></section>}</>;
 }
+export default async function SectionPage(props:Props){return <div className="page-shell"><SectionContent {...props}/></div>;}

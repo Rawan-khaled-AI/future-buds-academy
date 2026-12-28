@@ -107,7 +107,7 @@ Priority: **M** = must have; **C** = conditional on agreement/provider capabilit
 | FR-REG-05 | M | Prevent accidental duplicate submissions and abuse. | Submitting twice rapidly does not create unintended duplicate records; a failed save never shows success; excessive requests are limited. |
 | FR-REG-06 | M | Record the approved privacy notice/consent version and time as appropriate to the parent or adult learner flow. | Consent-required submissions cannot complete without the relevant acknowledgment; no raw request data is exposed to other visitors. |
 
-**Field contract (v1.0):**
+**Field contract (v1.0, amended 2026-12-28 for required telephone):**
 
 | Field | Rule | Notes |
 |---|---|---|
@@ -116,7 +116,7 @@ Priority: **M** = must have; **C** = conditional on agreement/provider capabilit
 | Education stage | Required | Foundation/KG, primary, middle, secondary, university. |
 | Grade | Required where applicable | Use approved options for selected stage; define a meaningful university option instead of a fabricated school grade. |
 | Guardian name | Optional | For relevant student flows. |
-| Guardian telephone | Optional | International format if provided. |
+| Guardian or adult learner telephone | Required for new submissions (late developer requirement, 2026-12-28) | International format; may equal the WhatsApp number. Historic records remain unchanged. |
 | WhatsApp contact number | Required | International country code and validated format; use for contact, not identity verification. |
 | Course context | Recorded when a course CTA is used | General registration does not invent an unspecified subject/course. |
 | Privacy acknowledgment | Required where applicable | Different wording for guardian and adult learner is proposed; final copy needs approval. |
@@ -127,7 +127,7 @@ Email and governorate/region are explicitly excluded by the questionnaire. Prefe
 
 | ID | P | Requirement | Acceptance criterion |
 |---|---|---|---|
-| FR-INQ-01 | M | Capture name, inquiry topic and message (required), telephone and WhatsApp (optional), without email. | A valid inquiry persists and is visible in the dashboard. Validity follows questionnaire rules even when contact numbers are absent. |
+| FR-INQ-01 | M | Capture name, inquiry topic, message and telephone (required), WhatsApp (optional), without email. | A valid inquiry persists and is visible in the dashboard; missing or invalid telephone is rejected for new requests. |
 | FR-INQ-02 | M | Show a localized successful-submission message after persistence. | If the visitor provided WhatsApp, management can follow up; if not, confirmation must not falsely promise individual WhatsApp contact. |
 | FR-WA-01 | M | Public WhatsApp CTA opens the academy's configured number with an approved visitor-to-academy prefilled message. | On mobile and desktop with an available WhatsApp client, valid number and encoded text are passed correctly. Visitor manually sends. |
 | FR-WA-02 | M | Registration list/details include click-to-chat action with an editable approved template. | Uses saved WhatsApp number, student name, grade and available course/subject. Missing course context uses a generic fallback, never empty tokens or invented data. |
@@ -209,7 +209,7 @@ GitHub private repository and versioned migrations; separate secrets and sample 
 |---|---|---|
 | AT-01 | FR-PUB-01–11 | Public navigation, filter/search, published-only content, optional price and links, language switching and all applicable pages verified. |
 | AT-02 | FR-REG-01–06 | General and course-context submissions, validation, consent, duplicate protection, success/failure messages, and precise saved data verified. |
-| AT-03 | FR-INQ-01–02 | Inquiry with and without optional phone/WhatsApp accepted per approved rules and safely displayed. |
+| AT-03 | FR-INQ-01–02 | Inquiry requires a valid telephone; with or without WhatsApp is accepted and safely displayed. |
 | AT-04 | FR-WA-01–05 | Visitor and admin chat links correct; custom template values encoded; absent course uses fallback; missing number does not show actionable link; no automatic send. |
 | AT-05 | FR-ADM-01–13 | Authorized CRUD, content drafts/publishing, media replacement, request search/pagination, status changes and audit behavior work; unauthorized access denied. |
 | AT-06 | NFR-01–05,13,15 | Mobile/desktop browser checks, keyboard/manual accessibility, bilingual light/dark/system appearance, preference persistence and device changes, SEO checks, performance report and security regression. |
@@ -237,7 +237,7 @@ These are not repeated questions about items already supplied. They are decision
 | O-04 | Exact age/grade choices and adult-learner consent copy | Follow confirmed required fields; no additional collection until approved. | Form acceptance |
 | O-05 | General registration optional/unresolved fields | Omit until agreed. Course CTA carries selected context. | No blocker to baseline |
 | O-06 | Exact WhatsApp visitor/admin templates (two directions) | Use separate templates and fallback wording; manual send only. | Integration acceptance |
-| O-07 | Inquiry response where both optional contact numbers are missing | Respect existing optional fields; clarify on-screen messaging; recommend for client confirmation if reply contact becomes mandatory. | Form acceptance |
+| O-07 | Inquiry contact requirement | Developer requested mandatory telephone on 2026-12-28; preserve optional WhatsApp, confirm updated scope and privacy wording with client before launch. | Form acceptance |
 | O-08 | Email alert delivery and destination | Conditional; no paid service or notification promise before approval. | Optional scope |
 | O-09 | Selected Hostinger plan, domain, persistent media, backups | No purchase or production deployment until validated. | Hosting gate |
 | O-10 | Bilingual scope acknowledgment and approved privacy/retention policy | English requested and developer intends translation; confirm commercial scope and policy aligned to actual processing. | Commercial / release |

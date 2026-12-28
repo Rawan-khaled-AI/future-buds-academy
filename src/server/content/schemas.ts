@@ -1,4 +1,5 @@
 import { z } from "zod";
+import {catalogueAgeBands} from "@/lib/public/age-bands";
 
 export const resources = ["stages", "grades", "subjects", "courses", "teachers", "reviews", "pages", "settings", "socials"] as const;
 export type Resource = typeof resources[number];
@@ -33,6 +34,7 @@ const courseTranslation = z.object({
 }).strict();
 
 export const courseSchema = z.object({
+  imageId: idSchema.nullable().optional(),
   status, sortOrder: order, translations: bilingual(courseTranslation),
   price: z.string().regex(/^(0|[1-9]\d{0,9})(\.\d{1,2})?$/).nullable().default(null),
   currency: z.string().regex(/^[A-Z]{3}$/).nullable().default(null),
@@ -59,10 +61,17 @@ const teacherTranslation = z.object({
   qualifications: optionalText(4000), experienceText: optionalText(250),
 }).strict();
 export const teacherSchema = z.object({
+  imageId: idSchema.nullable().optional(),
   status, sortOrder: order, translations: bilingual(teacherTranslation),
 }).strict();
 
+export const teacherActionSchema = z.object({
+  action: z.enum(["hide", "publish", "delete"]),
+  confirmed: z.literal(true),
+}).strict();
+
 export const reviewSchema = z.object({
+  imageId: idSchema.nullable().optional(),
   status, sortOrder: order,
   approvedFirstName: z.string().trim().max(100).refine((value) => !/\s/.test(value))
     .nullable().optional().transform((value) => value || null),
@@ -106,8 +115,9 @@ export const publicCourseQuerySchema = pagingSchema.extend({
   subjectId: idSchema.optional(),
   gradeId: idSchema.optional(),
   age: z.coerce.number().int().min(4).max(120).optional(),
+  ageGroup: z.enum(catalogueAgeBands).optional(),
   slug: courseTranslation.shape.slug.optional(),
-}).strict();
+}).strict().refine(v=>!(v.age!==undefined&&v.ageGroup!==undefined),{path:["ageGroup"],message:"Choose one age filter"});
 export type Paging = z.infer<typeof pagingSchema>;
 export type PublicCourseQuery = z.infer<typeof publicCourseQuerySchema>;
 

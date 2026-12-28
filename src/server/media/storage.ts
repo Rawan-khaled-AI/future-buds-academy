@@ -18,6 +18,7 @@ const eligible: Prisma.MediaWhereInput = {
       subjects: {some: {}, none: {subject: {active: false}}},
       stages: {some: {}, none: {OR: [{stage: {active: false}}, {grades: {some: {grade: {active: false}}}}]}}}}},
     {teachers: {some: {status: "PUBLISHED", translations: {some: {}}}}},
+    {testimonials: {some: {status: "PUBLISHED", permissionConfirmed: true, translations: {some: {}}}}},
     {blockReferences: {some: {block: {enabled: true, translations: {some: {}}}}}},
     {logoReferences: {some: {id: 1}}},
   ],
@@ -37,7 +38,7 @@ async function usage(tx: Prisma.TransactionClient) {
 export async function listMedia(page: number, limit: number) {
   const client = db();
   const items = await client.media.findMany({where: managed, select: {...mediaSelect,
-    _count: {select: {courses: true, teachers: true, blockReferences: true, logoReferences: true}}},
+    _count: {select: {courses: true, teachers: true, testimonials: true, blockReferences: true, logoReferences: true}}},
     orderBy: [{createdAt: "desc"}, {id: "desc"}], skip: (page - 1) * limit, take: limit});
   return {items, total: await client.media.count({where: managed}), usage: await usage(client)};
 }
@@ -83,6 +84,9 @@ export async function linkImage(actorId: string, id: string, input: z.infer<type
     } else if (input.target === "teacher") {
       const result = await tx.teacher.updateMany({where: {id: input.targetId!, ...(!attach ? {imageId: id} : {})}, data: {imageId: next}});
       if (!result.count) throw new AppError("CONFLICT");
+    } else if (input.target === "review") {
+      const result = await tx.testimonial.updateMany({where: {id: input.targetId!, ...(!attach ? {imageId: id} : {})}, data: {imageId: next}});
+      if (!result.count) throw new AppError("CONFLICT");
     } else {
       const blockId = input.targetId!, slot = input.slot ?? "image";
       if (attach) {
@@ -101,7 +105,7 @@ export async function deleteImage(actorId: string, id: string) {
   return db().$transaction(async tx => {
     await lock(tx);
     const row = await tx.media.findFirst({where: {id, ...managed}, select: {
-      id: true, _count: {select: {courses: true, teachers: true, blockReferences: true, logoReferences: true}},
+      id: true, _count: {select: {courses: true, teachers: true, testimonials: true, blockReferences: true, logoReferences: true}},
     }});
     if (!row) throw new AppError("NOT_FOUND");
     if (Object.values(row._count).some(n => n > 0)) throw new AppError("CONFLICT");

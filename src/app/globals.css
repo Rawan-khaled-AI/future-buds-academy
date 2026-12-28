@@ -37,3 +37,26 @@ body {
   color: var(--foreground);
   font-family: var(--font-ui);
 }
+
+
+/* One shared theme control for public pages, sign-in and administration.
+   The root class is set by the existing early theme initialization script. */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--foreground);
+  cursor: pointer;
+}
+.theme-toggle .theme-sun { display: none; }
+.dark .theme-toggle .theme-sun { display: block; }
+.dark .theme-toggle .theme-moon { display: none; }
+.theme-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.theme-toggle:disabled { cursor: default; }

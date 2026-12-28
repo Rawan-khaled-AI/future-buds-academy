@@ -6,6 +6,7 @@ import { getDatabaseConfiguration } from "@/server/database/config";
 import { adminAuthPost } from "@/server/auth/http";
 import { loginBucketKey } from "@/server/auth/rate-limit";
 import { requestBucketKey } from "@/server/requests/limits";
+import { publishPolicy } from "@/server/requests/admin";
 import { handleAdminRequest, handlePublicRequest } from "@/server/requests/http";
 
 const config = getDatabaseConfiguration();
@@ -20,6 +21,7 @@ const version = "test-" + actor;
 const email = actor + "@example.invalid";
 const password = randomBytes(24).toString("hex");
 const phone = "+19995550111";
+const phoneOnly = "+19995550112";
 const tokens: string[] = [];
 let stageId = "", gradeId = "", subjectId = "", courseId = "", cookie = "";
 let actorCreated = false;
@@ -46,7 +48,9 @@ beforeAll(async () => {
   expect(login.status).toBe(200);
   cookie = login.headers.getSetCookie().map(v => v.split(";")[0]).join("; ");
   const p = {policyText: "Synthetic policy", guardianConsentText: "Synthetic consent", adultConsentText: "Synthetic adult consent"};
-  expect((await admin("privacy", {version, approved: true, translations: {ar: p, en: p}})).status).toBe(201);
+  expect((await admin("privacy", {version, approved: true, translations: {ar: p, en: p}})).status).toBe(403);
+  expect((await admin("templates",{purpose:"PUBLIC_CONTACT",locale:"en",content:"Attempted mutation"})).status).toBe(403);
+  await publishPolicy(actor,{version,approved:true,translations:{ar:p,en:p}});
   policyCreated = true;
   const stage = await db.educationStage.create({data: {code: actor, nameAr: "مرحلة اختبار", nameEn: "Test stage"}});
   stageId = stage.id;
@@ -76,6 +80,7 @@ afterAll(async () => {
       requestBucketKey(secret, "REGISTRATION", "phone:" + phone),
       requestBucketKey(secret, "INQUIRY", "global"),
       requestBucketKey(secret, "INQUIRY", "phone:" + phone),
+      requestBucketKey(secret, "INQUIRY", "phone:" + phoneOnly),
     ]}}});
   } finally {
     await db.$disconnect();
@@ -84,12 +89,13 @@ afterAll(async () => {
 });
 function registration() {
   return {requestToken: nextToken(), locale: "en", studentName: "Synthetic student", ageYears: 10, stageId, gradeId,
-    courseId, whatsappPhone: phone, consentVersion: version, consentActor: "GUARDIAN", consentAccepted: true};
+    courseId, guardianPhone: phone, whatsappPhone: phone, consentVersion: version, consentActor: "GUARDIAN", consentAccepted: true};
 }
 describe("private request lifecycle against local MariaDB", () => {
   it("requires approved consent and valid grade, then deduplicates persisted registration", async () => {
     expect((await pub("registrations", {...registration(), gradeId: null})).status).toBe(400);
     expect((await pub("registrations", {...registration(), consentVersion: "stale"})).status).toBe(409);
+    expect((await pub("registrations", {...registration(), guardianPhone: null})).status).toBe(400);
     const input = registration();
     const accepted = await pub("registrations", input);
     expect(accepted.status).toBe(200);
@@ -98,7 +104,7 @@ describe("private request lifecycle against local MariaDB", () => {
     const rows = await db.registration.findMany({where: {requestToken: input.requestToken}});
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatchObject({status: "NEW", gradeLabelSnapshot: "Test grade", courseLabelSnapshot: "Test course",
-      subjectLabelSnapshot: "Test subject", consentVersion: version});
+      subjectLabelSnapshot: "Test subject", consentVersion: version, guardianPhone: phone});
     expect(rows[0].consentAt).toBeInstanceOf(Date);
     expect((await handleAdminRequest(req("registrations"), "registrations")).status).toBe(401);
     expect((await pub("registrations")).status).toBe(404);
@@ -112,11 +118,13 @@ describe("private request lifecycle against local MariaDB", () => {
     expect(result.items[0]).not.toHaveProperty("requestToken");
     expect(await db.auditEvent.count({where: {actorId: actor, entityId: rows[0].id, action: "REQUEST_STATUS"}})).toBe(1);
   });
-  it("accepts inquiries without contact, deduplicates and supports explicit deletion", async () => {
-    const input = {requestToken: nextToken(), locale: "en", name: "Synthetic inquiry", topic: actor, message: "Example"};
+  it("requires inquiry phone, permits no WhatsApp, deduplicates and supports explicit deletion", async () => {
+    const input = {requestToken: nextToken(), locale: "en", name: "Synthetic inquiry", topic: actor, message: "Example", phone: phoneOnly};
+    expect((await pub("inquiries", {...input, phone: null})).status).toBe(400);
     expect((await pub("inquiries", input)).status).toBe(200);
     expect((await pub("inquiries", input)).status).toBe(200);
     const row = await db.inquiry.findUniqueOrThrow({where: {requestToken: input.requestToken}});
+    expect(row.phone).toBe(phoneOnly);
     expect(row.whatsappPhone).toBeNull();
     const link = await admin("inquiries", {action: "whatsapp", id: row.id});
     expect(await link.json()).toEqual({url: null});
@@ -127,9 +135,9 @@ describe("private request lifecycle against local MariaDB", () => {
   it("enforces database-backed per-contact rate limits", async () => {
     for (let i = 0; i < 5; i++) {
       expect((await pub("inquiries", {requestToken: nextToken(), locale: "en", name: "Synthetic",
-        topic: actor, message: "Example", whatsappPhone: phone})).status).toBe(200);
+        topic: actor, message: "Example", phone, whatsappPhone: phone})).status).toBe(200);
     }
     expect((await pub("inquiries", {requestToken: nextToken(), locale: "en", name: "Synthetic",
-      topic: actor, message: "Example", whatsappPhone: phone})).status).toBe(429);
+      topic: actor, message: "Example", phone, whatsappPhone: phone})).status).toBe(429);
   });
 });

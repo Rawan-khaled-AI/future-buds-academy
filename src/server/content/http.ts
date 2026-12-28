@@ -6,7 +6,7 @@ import { requireAdmin } from "@/server/auth/guard";
 import { getAuthConfiguration } from "@/server/auth/config";
 import { toErrorResponse } from "@/server/http/error-response";
 import { toDatabaseError } from "@/server/database/errors";
-import { listAdminContent, saveAdminContent } from "./admin";
+import { listAdminContent, saveAdminContent, changeTeacherPublication } from "./admin";
 import { getPublicTaxonomy, listPublicCourses, listPublicTeachers, listPublicReviews, listPublicPage, getPublicContact } from "./public";
 import { idSchema, localeSchema, pagingSchema, publicCourseQuerySchema, resourceSchema } from "./schemas";
 
@@ -71,10 +71,17 @@ export async function handleAdminContent(request: Request, name: string): Promis
       if (id && result.total === 0) throw new AppError("NOT_FOUND");
       return response(result);
     }
-    if (request.method !== "POST" && request.method !== "PUT")
+    if (request.method !== "POST" && request.method !== "PUT" && request.method !== "PATCH")
       return response({ ok: false, error: { code: "NOT_FOUND" } }, 405);
     if (request.headers.get("origin") !== getAuthConfiguration().origin)
       throw new AppError("FORBIDDEN");
+
+    if (request.method === "PATCH") {
+      if (resource !== "teachers") throw new AppError("FORBIDDEN");
+      const { id } = parse(z.object({ id: idSchema }).strict(), params(request));
+      const result = await changeTeacherPublication(admin.id, id, await readContentJson(request));
+      return response({ ok: true, id: result.id });
+    }
 
     const { id } = parse(z.object({ id: idSchema.optional() }).strict(), params(request));
     if ((request.method === "PUT" && !id) || (request.method === "POST" && id))
@@ -97,7 +104,7 @@ export async function handlePublicContent(request: Request, resource: string): P
       case "courses": {
         const options = parse(publicCourseQuerySchema, query);
         if (options.slug && (options.page !== 1 || options.q || options.stageId || options.subjectId ||
-          options.gradeId || options.age !== undefined)) throw new AppError("VALIDATION_ERROR");
+          options.gradeId || options.age !== undefined || options.ageGroup !== undefined)) throw new AppError("VALIDATION_ERROR");
         const result = await listPublicCourses(options);
         if (options.slug && result.total === 0) throw new AppError("NOT_FOUND");
         return response(result);

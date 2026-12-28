@@ -11,9 +11,18 @@ type Locale = "ar" | "en";
 const label = (v: {nameAr: string; nameEn: string}, locale: Locale) => locale === "ar" ? v.nameAr : v.nameEn;
 const policyOrder = [{publishedAt: "desc" as const}, {version: "desc" as const}];
 
+// A local-only questionnaire preview must never enable live intake.
+function policyWhere(locale: Locale): Prisma.PrivacyPolicyVersionWhereInput {
+  let local = false;
+  try {
+    const origin = new URL(process.env.APP_BASE_URL ?? "");
+    local = origin.protocol === "http:" && ["localhost", "127.0.0.1"].includes(origin.hostname);
+  } catch { /* fail closed */ }
+  return {locale, publishedAt: {not: null}, ...(local ? {} : {version: {not: {startsWith: "local-preview-"}}})};
+}
 export async function currentPrivacy(locale: Locale) {
   return getDatabase().privacyPolicyVersion.findFirst({
-    where: {locale, publishedAt: {not: null}}, orderBy: policyOrder,
+    where: policyWhere(locale), orderBy: policyOrder,
     select: {version: true, locale: true, policyText: true, guardianConsentText: true, adultConsentText: true},
   });
 }
@@ -49,7 +58,7 @@ export async function submitRegistration(input: RegistrationInput) {
       // Same opaque token on retry: acknowledge without revealing original details.
       if (await tx.registration.findUnique({where: {requestToken: input.requestToken}, select: {id: true}})) return;
       const policy = await tx.privacyPolicyVersion.findFirst({
-        where: {locale: input.locale, publishedAt: {not: null}}, orderBy: policyOrder,
+        where: policyWhere(input.locale), orderBy: policyOrder,
       });
       if (!policy || policy.version !== input.consentVersion ||
         (input.consentActor === "ADULT_LEARNER" && !policy.adultConsentText))

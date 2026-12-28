@@ -1,0 +1,436 @@
+[
+  {
+    "kind": "grade",
+    "key": "foundation:kg1",
+    "field": "nameAr",
+    "before": "كي جي 1",
+    "after": "الروضة الأولى"
+  },
+  {
+    "kind": "grade",
+    "key": "foundation:kg2",
+    "field": "nameAr",
+    "before": "كي جي 2",
+    "after": "الروضة الثانية"
+  },
+  {
+    "kind": "stage",
+    "key": "middle",
+    "field": "nameAr",
+    "before": "المرحلة الإعدادية / المتوسطة",
+    "after": "المرحلة المتوسطة"
+  },
+  {
+    "kind": "subject",
+    "key": "mathematics",
+    "field": "nameAr",
+    "before": "الرياضيات / الماس",
+    "after": "الرياضيات"
+  },
+  {
+    "kind": "subject",
+    "key": "science",
+    "field": "nameAr",
+    "before": "العلوم / الساينس",
+    "after": "العلوم"
+  },
+  {
+    "kind": "course",
+    "key": "arabic-foundation",
+    "field": "durationText",
+    "before": "3 شهور قابلة للتجديد حسب المستوى",
+    "after": "3 أشهر قابلة للتجديد حسب المستوى"
+  },
+  {
+    "kind": "course",
+    "key": "arabic-foundation",
+    "field": "scheduleText",
+    "before": "حصتين إلى 3 حصص أسبوعيًا، بمواعيد مرنة",
+    "after": "حصتان إلى 3 حصص أسبوعيًا، بمواعيد مرنة"
+  },
+  {
+    "kind": "course",
+    "key": "arabic-foundation",
+    "field": "studyModeText",
+    "before": "أون لاين مباشر تفاعلي، فردي أو مجموعة صغيرة",
+    "after": "تعليم مباشر عن بُعد تفاعلي، فردي أو مجموعة صغيرة"
+  },
+  {
+    "kind": "course",
+    "key": "english-phonics",
+    "field": "titleAr",
+    "before": "تأسيس اللغة الإنجليزية (Phonics)",
+    "after": "تأسيس اللغة الإنجليزية بالصوتيات"
+  },
+  {
+    "kind": "course",
+    "key": "english-phonics",
+    "field": "durationText",
+    "before": "3 شهور",
+    "after": "3 أشهر"
+  },
+  {
+    "kind": "course",
+    "key": "english-phonics",
+    "field": "scheduleText",
+    "before": "حصتين أسبوعيًا",
+    "after": "حصتان أسبوعيًا"
+  },
+  {
+    "kind": "course",
+    "key": "english-phonics",
+    "field": "studyModeText",
+    "before": "أون لاين مباشر، بأنشطة وأغاني تعليمية",
+    "after": "تعليم مباشر عن بُعد، بأنشطة وأغاني تعليمية"
+  },
+  {
+    "kind": "course",
+    "key": "math-foundation",
+    "field": "durationText",
+    "before": "3 شهور",
+    "after": "3 أشهر"
+  },
+  {
+    "kind": "course",
+    "key": "math-foundation",
+    "field": "scheduleText",
+    "before": "حصتين أسبوعيًا",
+    "after": "حصتان أسبوعيًا"
+  },
+  {
+    "kind": "course",
+    "key": "math-foundation",
+    "field": "studyModeText",
+    "before": "أون لاين مباشر، بتدريبات وواجبات مستمرة",
+    "after": "تعليم مباشر عن بُعد، بتدريبات وواجبات مستمرة"
+  },
+  {
+    "kind": "course",
+    "key": "primary-arabic",
+    "field": "durationText",
+    "before": "طوال الترم الدراسي",
+    "after": "طوال الفصل الدراسي الدراسي"
+  },
+  {
+    "kind": "course",
+    "key": "primary-arabic",
+    "field": "studyModeText",
+    "before": "أون لاين مباشر، فردي أو مجموعات صغيرة",
+    "after": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+  },
+  {
+    "kind": "course",
+    "key": "primary-english",
+    "field": "durationText",
+    "before": "طوال الترم الدراسي",
+    "after": "طوال الفصل الدراسي الدراسي"
+  },
+  {
+    "kind": "course",
+    "key": "primary-english",
+    "field": "studyModeText",
+    "before": "أون لاين مباشر، فردي أو مجموعات صغيرة",
+    "after": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+  },
+  {
+    "kind": "course",
+    "key": "primary-mathematics",
+    "field": "titleAr",
+    "before": "الرياضيات / الماس – المرحلة الابتدائية",
+    "after": "الرياضيات – المرحلة الابتدائية"
+  },
+  {
+    "kind": "course",
+    "key": "primary-mathematics",
+    "field": "durationText",
+    "before": "طوال الترم الدراسي",
+    "after": "طوال الفصل الدراسي الدراسي"
+  },
+  {
+    "kind": "course",
+    "key": "primary-mathematics",
+    "field": "studyModeText",
+    "before": "أون لاين مباشر، فردي أو مجموعات صغيرة",
+    "after": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+  },
+  {
+    "kind": "course",
+    "key": "primary-science",
+    "field": "titleAr",
+    "before": "العلوم / الساينس – المرحلة الابتدائية",
+    "after": "العلوم – المرحلة الابتدائية"
+  },
+  {
+    "kind": "course",
+    "key": "primary-science",
+    "field": "durationText",
+    "before": "طوال الترم الدراسي",
+    "after": "طوال الفصل الدراسي الدراسي"
+  },
+  {
+    "kind": "course",
+    "key": "primary-science",
+    "field": "studyModeText",
+    "before": "أون لاين مباشر، فردي أو مجموعات صغيرة",
+    "after": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+  },
+  {
+    "kind": "course",
+    "key": "primary-french",
+    "field": "durationText",
+    "before": "طوال الترم الدراسي",
+    "after": "طوال الفصل الدراسي الدراسي"
+  },
+  {
+    "kind": "course",
+    "key": "primary-french",
+    "field": "studyModeText",
+    "before": "أون لاين مباشر، فردي أو مجموعات صغيرة",
+    "after": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+  },
+  {
+    "kind": "course",
+    "key": "primary-german",
+    "field": "durationText",
+    "before": "طوال الترم الدراسي",
+    "after": "طوال الفصل الدراسي الدراسي"
+  },
+  {
+    "kind": "course",
+    "key": "primary-german",
+    "field": "studyModeText",
+    "before": "أون لاين مباشر، فردي أو مجموعات صغيرة",
+    "after": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+  },
+  {
+    "kind": "course",
+    "key": "primary-quran",
+    "field": "studyModeText",
+    "before": "أون لاين فردي",
+    "after": "تعليم فردي عن بُعد"
+  },
+  {
+    "kind": "course",
+    "key": "middle-arabic",
+    "field": "titleAr",
+    "before": "اللغة العربية – المرحلة الإعدادية / المتوسطة",
+    "after": "اللغة العربية – المرحلة المتوسطة"
+  },
+  {
+    "kind": "course",
+    "key": "middle-arabic",
+    "field": "durationText",
+    "before": "طوال الترم الدراسي",
+    "after": "طوال الفصل الدراسي الدراسي"
+  },
+  {
+    "kind": "course",
+    "key": "middle-arabic",
+    "field": "studyModeText",
+    "before": "أون لاين مباشر، فردي أو مجموعات صغيرة",
+    "after": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+  },
+  {
+    "kind": "course",
+    "key": "middle-english",
+    "field": "titleAr",
+    "before": "اللغة الإنجليزية – المرحلة الإعدادية / المتوسطة",
+    "after": "اللغة الإنجليزية – المرحلة المتوسطة"
+  },
+  {
+    "kind": "course",
+    "key": "middle-english",
+    "field": "durationText",
+    "before": "طوال الترم الدراسي",
+    "after": "طوال الفصل الدراسي الدراسي"
+  },
+  {
+    "kind": "course",
+    "key": "middle-english",
+    "field": "studyModeText",
+    "before": "أون لاين مباشر، فردي أو مجموعات صغيرة",
+    "after": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+  },
+  {
+    "kind": "course",
+    "key": "middle-mathematics",
+    "field": "titleAr",
+    "before": "الرياضيات / الماس – المرحلة الإعدادية / المتوسطة",
+    "after": "الرياضيات – المرحلة المتوسطة"
+  },
+  {
+    "kind": "course",
+    "key": "middle-mathematics",
+    "field": "durationText",
+    "before": "طوال الترم الدراسي",
+    "after": "طوال الفصل الدراسي الدراسي"
+  },
+  {
+    "kind": "course",
+    "key": "middle-mathematics",
+    "field": "studyModeText",
+    "before": "أون لاين مباشر، فردي أو مجموعات صغيرة",
+    "after": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+  },
+  {
+    "kind": "course",
+    "key": "middle-science",
+    "field": "titleAr",
+    "before": "العلوم / الساينس – المرحلة الإعدادية / المتوسطة",
+    "after": "العلوم – المرحلة المتوسطة"
+  },
+  {
+    "kind": "course",
+    "key": "middle-science",
+    "field": "durationText",
+    "before": "طوال الترم الدراسي",
+    "after": "طوال الفصل الدراسي الدراسي"
+  },
+  {
+    "kind": "course",
+    "key": "middle-science",
+    "field": "studyModeText",
+    "before": "أون لاين مباشر، فردي أو مجموعات صغيرة",
+    "after": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+  },
+  {
+    "kind": "course",
+    "key": "middle-social-studies",
+    "field": "titleAr",
+    "before": "الدراسات الاجتماعية – المرحلة الإعدادية / المتوسطة",
+    "after": "الدراسات الاجتماعية – المرحلة المتوسطة"
+  },
+  {
+    "kind": "course",
+    "key": "middle-french",
+    "field": "titleAr",
+    "before": "اللغة الفرنسية – المرحلة الإعدادية / المتوسطة",
+    "after": "اللغة الفرنسية – المرحلة المتوسطة"
+  },
+  {
+    "kind": "course",
+    "key": "middle-french",
+    "field": "durationText",
+    "before": "طوال الترم الدراسي",
+    "after": "طوال الفصل الدراسي الدراسي"
+  },
+  {
+    "kind": "course",
+    "key": "middle-french",
+    "field": "studyModeText",
+    "before": "أون لاين مباشر، فردي أو مجموعات صغيرة",
+    "after": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+  },
+  {
+    "kind": "course",
+    "key": "middle-german",
+    "field": "titleAr",
+    "before": "اللغة الألمانية – المرحلة الإعدادية / المتوسطة",
+    "after": "اللغة الألمانية – المرحلة المتوسطة"
+  },
+  {
+    "kind": "course",
+    "key": "middle-german",
+    "field": "durationText",
+    "before": "طوال الترم الدراسي",
+    "after": "طوال الفصل الدراسي الدراسي"
+  },
+  {
+    "kind": "course",
+    "key": "middle-german",
+    "field": "studyModeText",
+    "before": "أون لاين مباشر، فردي أو مجموعات صغيرة",
+    "after": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+  },
+  {
+    "kind": "course",
+    "key": "secondary-physics",
+    "field": "durationText",
+    "before": "طوال الترم، أو مراجعة مكثفة قبل الامتحان",
+    "after": "طوال الفصل الدراسي، أو مراجعة مكثفة قبل الامتحان"
+  },
+  {
+    "kind": "course",
+    "key": "secondary-physics",
+    "field": "scheduleText",
+    "before": "حصتين أسبوعيًا",
+    "after": "حصتان أسبوعيًا"
+  },
+  {
+    "kind": "course",
+    "key": "secondary-physics",
+    "field": "studyModeText",
+    "before": "أون لاين مباشر تفاعلي",
+    "after": "تعليم مباشر عن بُعد تفاعلي"
+  },
+  {
+    "kind": "course",
+    "key": "secondary-chemistry",
+    "field": "durationText",
+    "before": "طوال الترم",
+    "after": "طوال الفصل الدراسي"
+  },
+  {
+    "kind": "course",
+    "key": "secondary-chemistry",
+    "field": "scheduleText",
+    "before": "حصتين أسبوعيًا",
+    "after": "حصتان أسبوعيًا"
+  },
+  {
+    "kind": "course",
+    "key": "secondary-chemistry",
+    "field": "studyModeText",
+    "before": "أون لاين مباشر، بمتابعة فردية",
+    "after": "تعليم مباشر عن بُعد، بمتابعة فردية"
+  },
+  {
+    "kind": "course",
+    "key": "secondary-biology",
+    "field": "durationText",
+    "before": "طوال الترم",
+    "after": "طوال الفصل الدراسي"
+  },
+  {
+    "kind": "course",
+    "key": "secondary-biology",
+    "field": "scheduleText",
+    "before": "حصة إلى حصتين أسبوعيًا",
+    "after": "حصة إلى حصتان أسبوعيًا"
+  },
+  {
+    "kind": "course",
+    "key": "secondary-biology",
+    "field": "studyModeText",
+    "before": "أون لاين مباشر",
+    "after": "تعليم مباشر عن بُعد"
+  },
+  {
+    "kind": "course",
+    "key": "secondary-mathematics",
+    "field": "titleAr",
+    "before": "الرياضيات / الماس – المرحلة الثانوية",
+    "after": "الرياضيات – المرحلة الثانوية"
+  },
+  {
+    "kind": "course",
+    "key": "university-subjects",
+    "field": "studyModeText",
+    "before": "أون لاين مباشر، فردي",
+    "after": "تعليم مباشر عن بُعد، فردي"
+  },
+  {
+    "kind": "course",
+    "key": "university-revision",
+    "field": "studyModeText",
+    "before": "أون لاين مباشر، فردي",
+    "after": "تعليم مباشر عن بُعد، فردي"
+  },
+  {
+    "kind": "course",
+    "key": "university-assignments",
+    "field": "studyModeText",
+    "before": "أون لاين مباشر، فردي",
+    "after": "تعليم مباشر عن بُعد، فردي"
+  }
+]

@@ -13,7 +13,11 @@ export function isIndexingEnabled(values:{APP_BASE_URL?:string;SITE_INDEXING_ENA
   const u=new URL(origin);
   return u.protocol==="https:"&&u.hostname!=="localhost"&&u.hostname!=="127.0.0.1"&&!u.hostname.endsWith(".localhost");
 }
+// Explicit, temporary audit mode for a loopback-only production build.
+export function isLocalSeoAuditEnabled(values:{APP_BASE_URL?:string;SITE_LOCAL_SEO_AUDIT?:string}) {
+  return values.SITE_LOCAL_SEO_AUDIT==="true"&&parseOrigin(values.APP_BASE_URL)==="http://localhost:3000";
+}
 export function publicRelease(){
-  const values={APP_BASE_URL:process.env.APP_BASE_URL,SITE_INDEXING_ENABLED:process.env.SITE_INDEXING_ENABLED};
-  return {origin:parseOrigin(values.APP_BASE_URL),indexing:isIndexingEnabled(values)};
+  const values={APP_BASE_URL:process.env.APP_BASE_URL,SITE_INDEXING_ENABLED:process.env.SITE_INDEXING_ENABLED,SITE_LOCAL_SEO_AUDIT:process.env.SITE_LOCAL_SEO_AUDIT};
+  return {origin:parseOrigin(values.APP_BASE_URL),indexing:isIndexingEnabled(values)||isLocalSeoAuditEnabled(values)};
 }

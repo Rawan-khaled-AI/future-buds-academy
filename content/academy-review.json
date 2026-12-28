@@ -1,0 +1,1077 @@
+{
+  "pages": [
+    {
+      "pageKey": "home",
+      "blockKey": "hero",
+      "enabled": true,
+      "sortOrder": 0,
+      "translations": {
+        "ar": {
+          "heading": "تأسيس ومتابعة لجميع المراحل، من كي جي لين الجامعة",
+          "text": "تأسيس ومتابعة لجميع المراحل، من رياض الأطفال لين الجامعة. شرح مبسّط، معلمين متخصصين، ومتابعة فردية لكل طالب، وكل هذا من البيت."
+        },
+        "en": {
+          "heading": "Foundation and support for every stage, from kindergarten to university",
+          "text": "Foundation and academic support for every stage, from kindergarten to university. Clear explanations, specialist teachers and individual follow-up, all from home."
+        }
+      }
+    },
+    {
+      "pageKey": "home",
+      "blockKey": "intro",
+      "enabled": true,
+      "sortOrder": 10,
+      "translations": {
+        "ar": {
+          "heading": "تعلّم ينمو وياكم",
+          "text": "أكاديمية براعم المستقبل أون لاين، أكاديمية تعليمية متخصصة في التعليم عن بُعد، نقدّم تعليمًا مميزًا ومبسّطًا لكل المراحل الدراسية، من التأسيس ورياض الأطفال لين المرحلة الجامعية. نؤمن إن كل طالب يقدر يتفوّق إذا حصل على الشرح المناسب، والمتابعة المستمرة، وبيئة تشجّعه يحب التعلّم ويثق في نفسه."
+        },
+        "en": {
+          "heading": "Learning that grows with you",
+          "text": "Future Buds Academy Online specialises in distance education, offering clear, high-quality learning support for every educational stage, from early foundation and kindergarten through university. We believe every learner can excel with the right explanation, ongoing support and an environment that nurtures a love of learning and self-confidence."
+        }
+      }
+    },
+    {
+      "pageKey": "home",
+      "blockKey": "services",
+      "enabled": true,
+      "sortOrder": 20,
+      "translations": {
+        "ar": {
+          "heading": "خدماتنا التعليمية",
+          "text": "التأسيس من الصفر في اللغة العربية والإنجليزية والرياضيات، وتنمية مهارات القراءة والكتابة والحساب.\nمتابعة المناهج الدراسية في العربي والإنجليزي والرياضيات والعلوم والفرنسي والألماني.\nشرح مبسّط للفيزياء والكيمياء والأحياء وفق المرحلة والمنهج، مع تدريب على أسئلة الامتحانات.\nدعم طلبة الجامعة في فهم المواد وتبسيط المحاضرات والمراجعة.\nواجبات وتدريبات ومراجعات دورية، ومتابعة فردية وتواصل مستمر مع ولي الأمر."
+        },
+        "en": {
+          "heading": "Our educational services",
+          "text": "Foundation in Arabic, English and mathematics, developing reading, writing and numeracy skills.\nCurriculum support in Arabic, English, mathematics, science, French and German.\nClear explanations of physics, chemistry and biology according to stage and curriculum, with exam practice.\nUniversity support through subject explanations, lecture clarification and revision.\nOngoing assignments, practice, periodic revision, individual follow-up and communication with guardians."
+        }
+      }
+    },
+    {
+      "pageKey": "home",
+      "blockKey": "features",
+      "enabled": true,
+      "sortOrder": 30,
+      "translations": {
+        "ar": {
+          "heading": "ليش تختارون براعم المستقبل؟",
+          "text": "حصص أون لاين تفاعلية من البيت.\nمعلمين متخصصين لكل مادة ومرحلة.\nمتابعة فردية وواجبات ومراجعات مستمرة.\nتدريب على أسئلة الامتحانات.\nمواعيد مرنة تناسب الطالب وولي الأمر."
+        },
+        "en": {
+          "heading": "Why choose Future Buds?",
+          "text": "Interactive live online classes from home.\nSpecialist teachers for each subject and stage.\nIndividual follow-up, assignments and ongoing revision.\nPractice with exam questions.\nFlexible times to suit learners and guardians."
+        }
+      }
+    },
+    {
+      "pageKey": "about",
+      "blockKey": "intro",
+      "enabled": true,
+      "sortOrder": 0,
+      "translations": {
+        "ar": {
+          "heading": "عن أكاديمية براعم المستقبل",
+          "text": "أكاديمية براعم المستقبل أون لاين، أكاديمية تعليمية متخصصة في التعليم عن بُعد، نقدّم تعليمًا مميزًا ومبسّطًا لكل المراحل الدراسية، من التأسيس ورياض الأطفال لين المرحلة الجامعية. نؤمن إن كل طالب يقدر يتفوّق إذا حصل على الشرح المناسب، والمتابعة المستمرة، وبيئة تشجّعه يحب التعلّم ويثق في نفسه.\nنقدّم حصصًا تفاعلية مباشرة من البيت، مع نخبة من المعلمين المتخصصين في كل مادة ومرحلة."
+        },
+        "en": {
+          "heading": "About Future Buds Academy",
+          "text": "Future Buds Academy Online specialises in distance education, offering clear, high-quality learning support for every educational stage, from early foundation and kindergarten through university. We believe every learner can excel with the right explanation, ongoing support and an environment that nurtures a love of learning and self-confidence.\nOur live interactive classes are delivered from home by teachers specialising in each subject and stage."
+        }
+      }
+    },
+    {
+      "pageKey": "about",
+      "blockKey": "vision",
+      "enabled": true,
+      "sortOrder": 10,
+      "translations": {
+        "ar": {
+          "heading": "رؤيتنا",
+          "text": "أن نكون الاختيار الأول لكل أسرة تبحث عن تعليم أون لاين مميز، يبني جيلًا واثقًا، مبدعًا، وقادرًا على التفوّق والنجاح في المستقبل."
+        },
+        "en": {
+          "heading": "Our vision",
+          "text": "To be the first choice for every family seeking outstanding online education that builds a confident, creative generation capable of excelling and succeeding in the future."
+        }
+      }
+    },
+    {
+      "pageKey": "about",
+      "blockKey": "mission",
+      "enabled": true,
+      "sortOrder": 20,
+      "translations": {
+        "ar": {
+          "heading": "رسالتنا",
+          "text": "تقديم تعليم عالي الجودة عن بُعد بأسلوب مبسّط وتفاعلي، يراعي الفروق الفردية لكل طالب، ويجمع بين التأسيس القوي والمتابعة المستمرة وغرس حب التعلّم والثقة بالنفس."
+        },
+        "en": {
+          "heading": "Our mission",
+          "text": "To deliver high-quality distance education in a clear, interactive way that respects individual differences, combining strong foundations, ongoing support and a love of learning and self-confidence."
+        }
+      }
+    },
+    {
+      "pageKey": "about",
+      "blockKey": "goals",
+      "enabled": true,
+      "sortOrder": 30,
+      "translations": {
+        "ar": {
+          "heading": "أهدافنا",
+          "text": "تأسيس الطلبة تأسيسًا قويًا من الصفر في جميع المواد.\nتبسيط المعلومة عشان الطالب يفهم، مب بس يحفظ.\nرفع المستوى الدراسي وتحقيق التفوّق في الامتحانات.\nمتابعة فردية مستمرة مع ولي الأمر.\nتنمية مهارات التفكير والثقة والاعتماد على النفس.\nتوفير بيئة تعليمية آمنة ومحفّزة من البيت.\nدعم الطلبة في جميع المراحل من رياض الأطفال لين الجامعة."
+        },
+        "en": {
+          "heading": "Our goals",
+          "text": "Build strong foundations in all subjects.\nSimplify learning so students understand, rather than merely memorise.\nImprove academic performance and exam achievement.\nMaintain individual follow-up with guardians.\nDevelop thinking skills, confidence and independence.\nProvide a safe, motivating home learning environment.\nSupport every stage from kindergarten through university."
+        }
+      }
+    },
+    {
+      "pageKey": "about",
+      "blockKey": "features",
+      "enabled": true,
+      "sortOrder": 40,
+      "translations": {
+        "ar": {
+          "heading": "مميزات الأكاديمية",
+          "text": "حصص أون لاين تفاعلية من البيت.\nمعلمين متخصصين لكل مادة ومرحلة.\nمتابعة فردية وواجبات ومراجعات مستمرة.\nتدريب على أسئلة الامتحانات.\nمواعيد مرنة تناسب الطالب وولي الأمر."
+        },
+        "en": {
+          "heading": "Academy advantages",
+          "text": "Interactive live online classes from home.\nSpecialist teachers for each subject and stage.\nIndividual follow-up, assignments and ongoing revision.\nPractice with exam questions.\nFlexible times to suit learners and guardians."
+        }
+      }
+    },
+    {
+      "pageKey": "courses",
+      "blockKey": "intro",
+      "enabled": true,
+      "sortOrder": 0,
+      "translations": {
+        "ar": {
+          "heading": "اختَر البرنامج اللي يناسبك",
+          "text": "برامج تأسيس ومتابعة دراسية ومراجعات لجميع المراحل، من رياض الأطفال لين الجامعة. اختَر المرحلة والمادة والفئة العمرية."
+        },
+        "en": {
+          "heading": "Find the right program",
+          "text": "Foundation, academic support and revision programs from kindergarten to university. Choose your stage, subject and age group."
+        }
+      }
+    },
+    {
+      "pageKey": "contact",
+      "blockKey": "intro",
+      "enabled": true,
+      "sortOrder": 0,
+      "translations": {
+        "ar": {
+          "heading": "تواصل ويانا",
+          "text": "يسعدنا نستقبل استفساراتكم ونساعدكم في اختيار البرنامج المناسب."
+        },
+        "en": {
+          "heading": "Contact us",
+          "text": "We are happy to receive your inquiries and help you find the right program."
+        }
+      }
+    }
+  ],
+  "stages": [
+    {
+      "code": "foundation",
+      "nameAr": "التأسيس ورياض الأطفال",
+      "nameEn": "Foundation & Kindergarten",
+      "active": true,
+      "sortOrder": 0,
+      "ageMin": 4,
+      "ageMax": 6,
+      "grades": [
+        {
+          "code": "kg1",
+          "nameAr": "الروضة الأولى",
+          "nameEn": "KG 1",
+          "active": true,
+          "sortOrder": 0
+        },
+        {
+          "code": "kg2",
+          "nameAr": "الروضة الثانية",
+          "nameEn": "KG 2",
+          "active": true,
+          "sortOrder": 10
+        }
+      ]
+    },
+    {
+      "code": "primary",
+      "nameAr": "المرحلة الابتدائية",
+      "nameEn": "Primary",
+      "active": true,
+      "sortOrder": 10,
+      "ageMin": 6,
+      "ageMax": 12,
+      "grades": [
+        {
+          "code": "grade-1",
+          "nameAr": "الصف 1",
+          "nameEn": "Grade 1",
+          "active": true,
+          "sortOrder": 0
+        },
+        {
+          "code": "grade-2",
+          "nameAr": "الصف 2",
+          "nameEn": "Grade 2",
+          "active": true,
+          "sortOrder": 10
+        },
+        {
+          "code": "grade-3",
+          "nameAr": "الصف 3",
+          "nameEn": "Grade 3",
+          "active": true,
+          "sortOrder": 20
+        },
+        {
+          "code": "grade-4",
+          "nameAr": "الصف 4",
+          "nameEn": "Grade 4",
+          "active": true,
+          "sortOrder": 30
+        },
+        {
+          "code": "grade-5",
+          "nameAr": "الصف 5",
+          "nameEn": "Grade 5",
+          "active": true,
+          "sortOrder": 40
+        },
+        {
+          "code": "grade-6",
+          "nameAr": "الصف 6",
+          "nameEn": "Grade 6",
+          "active": true,
+          "sortOrder": 50
+        }
+      ]
+    },
+    {
+      "code": "middle",
+      "nameAr": "المرحلة المتوسطة",
+      "nameEn": "Middle school",
+      "active": true,
+      "sortOrder": 20,
+      "ageMin": 12,
+      "ageMax": 15,
+      "grades": [
+        {
+          "code": "grade-7",
+          "nameAr": "الصف 7",
+          "nameEn": "Grade 7",
+          "active": true,
+          "sortOrder": 0
+        },
+        {
+          "code": "grade-8",
+          "nameAr": "الصف 8",
+          "nameEn": "Grade 8",
+          "active": true,
+          "sortOrder": 10
+        },
+        {
+          "code": "grade-9",
+          "nameAr": "الصف 9",
+          "nameEn": "Grade 9",
+          "active": true,
+          "sortOrder": 20
+        }
+      ]
+    },
+    {
+      "code": "secondary",
+      "nameAr": "المرحلة الثانوية",
+      "nameEn": "Secondary",
+      "active": true,
+      "sortOrder": 30,
+      "ageMin": 15,
+      "ageMax": 18,
+      "grades": [
+        {
+          "code": "grade-10",
+          "nameAr": "الصف 10",
+          "nameEn": "Grade 10",
+          "active": true,
+          "sortOrder": 0
+        },
+        {
+          "code": "grade-11",
+          "nameAr": "الصف 11",
+          "nameEn": "Grade 11",
+          "active": true,
+          "sortOrder": 10
+        },
+        {
+          "code": "grade-12",
+          "nameAr": "الصف 12",
+          "nameEn": "Grade 12",
+          "active": true,
+          "sortOrder": 20
+        }
+      ]
+    },
+    {
+      "code": "university",
+      "nameAr": "المرحلة الجامعية",
+      "nameEn": "University",
+      "active": true,
+      "sortOrder": 40,
+      "ageMin": 18,
+      "ageMax": null,
+      "grades": []
+    }
+  ],
+  "subjects": [
+    {
+      "code": "arabic",
+      "nameAr": "اللغة العربية",
+      "nameEn": "Arabic",
+      "active": true
+    },
+    {
+      "code": "english",
+      "nameAr": "اللغة الإنجليزية",
+      "nameEn": "English",
+      "active": true
+    },
+    {
+      "code": "mathematics",
+      "nameAr": "الرياضيات",
+      "nameEn": "Mathematics",
+      "active": true
+    },
+    {
+      "code": "science",
+      "nameAr": "العلوم",
+      "nameEn": "Science",
+      "active": true
+    },
+    {
+      "code": "french",
+      "nameAr": "اللغة الفرنسية",
+      "nameEn": "French",
+      "active": true
+    },
+    {
+      "code": "german",
+      "nameAr": "اللغة الألمانية",
+      "nameEn": "German",
+      "active": true
+    },
+    {
+      "code": "quran",
+      "nameAr": "القرآن الكريم بالتجويد",
+      "nameEn": "Quran with Tajweed",
+      "active": true
+    },
+    {
+      "code": "social-studies",
+      "nameAr": "الدراسات الاجتماعية",
+      "nameEn": "Social studies",
+      "active": true
+    },
+    {
+      "code": "physics",
+      "nameAr": "الفيزياء",
+      "nameEn": "Physics",
+      "active": true
+    },
+    {
+      "code": "chemistry",
+      "nameAr": "الكيمياء",
+      "nameEn": "Chemistry",
+      "active": true
+    },
+    {
+      "code": "biology",
+      "nameAr": "الأحياء",
+      "nameEn": "Biology",
+      "active": true
+    },
+    {
+      "code": "university-support",
+      "nameAr": "الدعم الجامعي",
+      "nameEn": "University support",
+      "active": true
+    },
+    {
+      "code": "foundation-skills",
+      "nameAr": "مهارات القراءة والكتابة والحساب",
+      "nameEn": "Reading, writing and numeracy",
+      "active": true
+    }
+  ],
+  "courses": [
+    {
+      "stageCode": "foundation",
+      "subjectCode": "arabic",
+      "slug": "arabic-foundation",
+      "titleAr": "تأسيس اللغة العربية ونور البيان",
+      "titleEn": "Arabic foundation and Noor Al Bayan",
+      "stageCodes": [
+        "foundation",
+        "primary"
+      ],
+      "gradeCodes": [
+        "kg1",
+        "kg2",
+        "grade-1",
+        "grade-2",
+        "grade-3"
+      ],
+      "ageMin": 4,
+      "ageMax": 12,
+      "details": {
+        "ar": {
+          "description": "تأسيس القراءة والكتابة من الحروف لين قراءة الجمل بطلاقة.",
+          "durationText": "3 أشهر قابلة للتجديد حسب المستوى",
+          "scheduleText": "حصتان إلى 3 حصص أسبوعيًا، بمواعيد مرنة",
+          "studyModeText": "تعليم مباشر عن بُعد تفاعلي، فردي أو مجموعة صغيرة"
+        },
+        "en": {
+          "description": "Reading and writing foundations, from letters to fluent sentence reading.",
+          "durationText": "3 months, renewable according to level",
+          "scheduleText": "2–3 sessions weekly, flexible timing",
+          "studyModeText": "Live interactive online, individual or small group"
+        }
+      }
+    },
+    {
+      "stageCode": "foundation",
+      "subjectCode": "english",
+      "slug": "english-phonics",
+      "titleAr": "تأسيس اللغة الإنجليزية بالصوتيات",
+      "titleEn": "English foundation (Phonics)",
+      "stageCodes": [
+        "foundation",
+        "primary"
+      ],
+      "ageMin": 4,
+      "ageMax": 12,
+      "details": {
+        "ar": {
+          "description": "تأسيس النطق والقراءة والكتابة وكلمات المحادثة من الصفر.",
+          "durationText": "3 أشهر",
+          "scheduleText": "حصتان أسبوعيًا",
+          "studyModeText": "تعليم مباشر عن بُعد، بأنشطة وأغاني تعليمية"
+        },
+        "en": {
+          "description": "Foundation in pronunciation, reading, writing and conversational words.",
+          "durationText": "3 months",
+          "scheduleText": "2 sessions weekly",
+          "studyModeText": "Live online, with activities and educational songs"
+        }
+      }
+    },
+    {
+      "stageCode": "foundation",
+      "subjectCode": "mathematics",
+      "slug": "math-foundation",
+      "titleAr": "تأسيس الرياضيات",
+      "titleEn": "Mathematics foundation",
+      "stageCodes": [
+        "foundation",
+        "primary"
+      ],
+      "ageMin": 4,
+      "ageMax": 12,
+      "details": {
+        "ar": {
+          "description": "تأسيس الأرقام والعمليات الحسابية وحل المسائل بثقة.",
+          "durationText": "3 أشهر",
+          "scheduleText": "حصتان أسبوعيًا",
+          "studyModeText": "تعليم مباشر عن بُعد، بتدريبات وواجبات مستمرة"
+        },
+        "en": {
+          "description": "Foundation in numbers, arithmetic and confident problem solving.",
+          "durationText": "3 months",
+          "scheduleText": "2 sessions weekly",
+          "studyModeText": "Live online, with continuing exercises and homework"
+        }
+      }
+    },
+    {
+      "stageCode": "primary",
+      "subjectCode": "arabic",
+      "slug": "primary-arabic",
+      "titleAr": "اللغة العربية – المرحلة الابتدائية",
+      "titleEn": "Arabic – Primary",
+      "details": {
+        "ar": {
+          "description": "شرح المنهج أول بأول، وحل التدريبات والواجبات والمراجعة.",
+          "durationText": "طوال الفصل الدراسي الدراسي",
+          "scheduleText": "حسب جدول المادة والمرحلة",
+          "studyModeText": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+        },
+        "en": {
+          "description": "Ongoing curriculum explanations, exercises, homework and revision.",
+          "durationText": "Throughout the school term",
+          "scheduleText": "According to subject and stage schedule",
+          "studyModeText": "Live online, individual or small groups"
+        }
+      }
+    },
+    {
+      "stageCode": "primary",
+      "subjectCode": "english",
+      "slug": "primary-english",
+      "titleAr": "اللغة الإنجليزية – المرحلة الابتدائية",
+      "titleEn": "English – Primary",
+      "details": {
+        "ar": {
+          "description": "شرح المنهج أول بأول، وحل التدريبات والواجبات والمراجعة.",
+          "durationText": "طوال الفصل الدراسي الدراسي",
+          "scheduleText": "حسب جدول المادة والمرحلة",
+          "studyModeText": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+        },
+        "en": {
+          "description": "Ongoing curriculum explanations, exercises, homework and revision.",
+          "durationText": "Throughout the school term",
+          "scheduleText": "According to subject and stage schedule",
+          "studyModeText": "Live online, individual or small groups"
+        }
+      }
+    },
+    {
+      "stageCode": "primary",
+      "subjectCode": "mathematics",
+      "slug": "primary-mathematics",
+      "titleAr": "الرياضيات – المرحلة الابتدائية",
+      "titleEn": "Mathematics – Primary",
+      "details": {
+        "ar": {
+          "description": "شرح المنهج أول بأول، وحل التدريبات والواجبات والمراجعة.",
+          "durationText": "طوال الفصل الدراسي الدراسي",
+          "scheduleText": "حسب جدول المادة والمرحلة",
+          "studyModeText": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+        },
+        "en": {
+          "description": "Ongoing curriculum explanations, exercises, homework and revision.",
+          "durationText": "Throughout the school term",
+          "scheduleText": "According to subject and stage schedule",
+          "studyModeText": "Live online, individual or small groups"
+        }
+      }
+    },
+    {
+      "stageCode": "primary",
+      "subjectCode": "science",
+      "slug": "primary-science",
+      "titleAr": "العلوم – المرحلة الابتدائية",
+      "titleEn": "Science – Primary",
+      "details": {
+        "ar": {
+          "description": "شرح المنهج أول بأول، وحل التدريبات والواجبات والمراجعة.",
+          "durationText": "طوال الفصل الدراسي الدراسي",
+          "scheduleText": "حسب جدول المادة والمرحلة",
+          "studyModeText": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+        },
+        "en": {
+          "description": "Ongoing curriculum explanations, exercises, homework and revision.",
+          "durationText": "Throughout the school term",
+          "scheduleText": "According to subject and stage schedule",
+          "studyModeText": "Live online, individual or small groups"
+        }
+      }
+    },
+    {
+      "stageCode": "primary",
+      "subjectCode": "french",
+      "slug": "primary-french",
+      "titleAr": "اللغة الفرنسية – المرحلة الابتدائية",
+      "titleEn": "French – Primary",
+      "details": {
+        "ar": {
+          "description": "شرح المنهج أول بأول، وحل التدريبات والواجبات والمراجعة.",
+          "durationText": "طوال الفصل الدراسي الدراسي",
+          "scheduleText": "حسب جدول المادة والمرحلة",
+          "studyModeText": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+        },
+        "en": {
+          "description": "Ongoing curriculum explanations, exercises, homework and revision.",
+          "durationText": "Throughout the school term",
+          "scheduleText": "According to subject and stage schedule",
+          "studyModeText": "Live online, individual or small groups"
+        }
+      }
+    },
+    {
+      "stageCode": "primary",
+      "subjectCode": "german",
+      "slug": "primary-german",
+      "titleAr": "اللغة الألمانية – المرحلة الابتدائية",
+      "titleEn": "German – Primary",
+      "details": {
+        "ar": {
+          "description": "شرح المنهج أول بأول، وحل التدريبات والواجبات والمراجعة.",
+          "durationText": "طوال الفصل الدراسي الدراسي",
+          "scheduleText": "حسب جدول المادة والمرحلة",
+          "studyModeText": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+        },
+        "en": {
+          "description": "Ongoing curriculum explanations, exercises, homework and revision.",
+          "durationText": "Throughout the school term",
+          "scheduleText": "According to subject and stage schedule",
+          "studyModeText": "Live online, individual or small groups"
+        }
+      }
+    },
+    {
+      "stageCode": "primary",
+      "subjectCode": "quran",
+      "slug": "primary-quran",
+      "titleAr": "القرآن الكريم بالتجويد",
+      "titleEn": "Quran with Tajweed",
+      "stageCodes": [
+        "foundation",
+        "primary",
+        "middle",
+        "secondary",
+        "university"
+      ],
+      "ageMin": 4,
+      "ageMax": null,
+      "details": {
+        "ar": {
+          "description": "حفظ وتلاوة وتصحيح مخارج الحروف وأحكام التجويد.",
+          "durationText": "مستمر حسب خطة الحفظ",
+          "scheduleText": "مواعيد مرنة تناسب الطالب",
+          "studyModeText": "تعليم فردي عن بُعد"
+        },
+        "en": {
+          "description": "Memorisation, recitation, articulation and Tajweed rules.",
+          "durationText": "Ongoing according to memorisation plan",
+          "scheduleText": "Flexible timing to suit the learner",
+          "studyModeText": "Individual online"
+        }
+      }
+    },
+    {
+      "stageCode": "middle",
+      "subjectCode": "arabic",
+      "slug": "middle-arabic",
+      "titleAr": "اللغة العربية – المرحلة المتوسطة",
+      "titleEn": "Arabic – Middle school",
+      "details": {
+        "ar": {
+          "description": "شرح المنهج أول بأول، وحل التدريبات والواجبات والمراجعة.",
+          "durationText": "طوال الفصل الدراسي الدراسي",
+          "scheduleText": "حسب جدول المادة والمرحلة",
+          "studyModeText": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+        },
+        "en": {
+          "description": "Ongoing curriculum explanations, exercises, homework and revision.",
+          "durationText": "Throughout the school term",
+          "scheduleText": "According to subject and stage schedule",
+          "studyModeText": "Live online, individual or small groups"
+        }
+      }
+    },
+    {
+      "stageCode": "middle",
+      "subjectCode": "english",
+      "slug": "middle-english",
+      "titleAr": "اللغة الإنجليزية – المرحلة المتوسطة",
+      "titleEn": "English – Middle school",
+      "details": {
+        "ar": {
+          "description": "شرح المنهج أول بأول، وحل التدريبات والواجبات والمراجعة.",
+          "durationText": "طوال الفصل الدراسي الدراسي",
+          "scheduleText": "حسب جدول المادة والمرحلة",
+          "studyModeText": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+        },
+        "en": {
+          "description": "Ongoing curriculum explanations, exercises, homework and revision.",
+          "durationText": "Throughout the school term",
+          "scheduleText": "According to subject and stage schedule",
+          "studyModeText": "Live online, individual or small groups"
+        }
+      }
+    },
+    {
+      "stageCode": "middle",
+      "subjectCode": "mathematics",
+      "slug": "middle-mathematics",
+      "titleAr": "الرياضيات – المرحلة المتوسطة",
+      "titleEn": "Mathematics – Middle school",
+      "details": {
+        "ar": {
+          "description": "شرح المنهج أول بأول، وحل التدريبات والواجبات والمراجعة.",
+          "durationText": "طوال الفصل الدراسي الدراسي",
+          "scheduleText": "حسب جدول المادة والمرحلة",
+          "studyModeText": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+        },
+        "en": {
+          "description": "Ongoing curriculum explanations, exercises, homework and revision.",
+          "durationText": "Throughout the school term",
+          "scheduleText": "According to subject and stage schedule",
+          "studyModeText": "Live online, individual or small groups"
+        }
+      }
+    },
+    {
+      "stageCode": "middle",
+      "subjectCode": "science",
+      "slug": "middle-science",
+      "titleAr": "العلوم – المرحلة المتوسطة",
+      "titleEn": "Science – Middle school",
+      "details": {
+        "ar": {
+          "description": "شرح المنهج أول بأول، وحل التدريبات والواجبات والمراجعة.",
+          "durationText": "طوال الفصل الدراسي الدراسي",
+          "scheduleText": "حسب جدول المادة والمرحلة",
+          "studyModeText": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+        },
+        "en": {
+          "description": "Ongoing curriculum explanations, exercises, homework and revision.",
+          "durationText": "Throughout the school term",
+          "scheduleText": "According to subject and stage schedule",
+          "studyModeText": "Live online, individual or small groups"
+        }
+      }
+    },
+    {
+      "stageCode": "middle",
+      "subjectCode": "social-studies",
+      "slug": "middle-social-studies",
+      "titleAr": "الدراسات الاجتماعية – المرحلة المتوسطة",
+      "titleEn": "Social studies – Middle school"
+    },
+    {
+      "stageCode": "middle",
+      "subjectCode": "french",
+      "slug": "middle-french",
+      "titleAr": "اللغة الفرنسية – المرحلة المتوسطة",
+      "titleEn": "French – Middle school",
+      "details": {
+        "ar": {
+          "description": "شرح المنهج أول بأول، وحل التدريبات والواجبات والمراجعة.",
+          "durationText": "طوال الفصل الدراسي الدراسي",
+          "scheduleText": "حسب جدول المادة والمرحلة",
+          "studyModeText": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+        },
+        "en": {
+          "description": "Ongoing curriculum explanations, exercises, homework and revision.",
+          "durationText": "Throughout the school term",
+          "scheduleText": "According to subject and stage schedule",
+          "studyModeText": "Live online, individual or small groups"
+        }
+      }
+    },
+    {
+      "stageCode": "middle",
+      "subjectCode": "german",
+      "slug": "middle-german",
+      "titleAr": "اللغة الألمانية – المرحلة المتوسطة",
+      "titleEn": "German – Middle school",
+      "details": {
+        "ar": {
+          "description": "شرح المنهج أول بأول، وحل التدريبات والواجبات والمراجعة.",
+          "durationText": "طوال الفصل الدراسي الدراسي",
+          "scheduleText": "حسب جدول المادة والمرحلة",
+          "studyModeText": "تعليم مباشر عن بُعد، فردي أو مجموعات صغيرة"
+        },
+        "en": {
+          "description": "Ongoing curriculum explanations, exercises, homework and revision.",
+          "durationText": "Throughout the school term",
+          "scheduleText": "According to subject and stage schedule",
+          "studyModeText": "Live online, individual or small groups"
+        }
+      }
+    },
+    {
+      "stageCode": "secondary",
+      "subjectCode": "physics",
+      "slug": "secondary-physics",
+      "titleAr": "الفيزياء",
+      "titleEn": "Physics",
+      "stageCodes": [
+        "middle",
+        "secondary"
+      ],
+      "gradeCodes": [
+        "grade-9",
+        "grade-10",
+        "grade-11",
+        "grade-12"
+      ],
+      "ageMin": 12,
+      "ageMax": 18,
+      "details": {
+        "ar": {
+          "description": "تبسيط القوانين والمسائل والتدريب على أسئلة الامتحانات.",
+          "durationText": "طوال الفصل الدراسي، أو مراجعة مكثفة قبل الامتحان",
+          "scheduleText": "حصتان أسبوعيًا",
+          "studyModeText": "تعليم مباشر عن بُعد تفاعلي"
+        },
+        "en": {
+          "description": "Clear explanation of laws and problems, with exam question practice.",
+          "durationText": "Throughout the term, or intensive pre-exam revision",
+          "scheduleText": "2 sessions weekly",
+          "studyModeText": "Live interactive online"
+        }
+      }
+    },
+    {
+      "stageCode": "secondary",
+      "subjectCode": "chemistry",
+      "slug": "secondary-chemistry",
+      "titleAr": "الكيمياء",
+      "titleEn": "Chemistry",
+      "stageCodes": [
+        "middle",
+        "secondary"
+      ],
+      "gradeCodes": [
+        "grade-9",
+        "grade-10",
+        "grade-11",
+        "grade-12"
+      ],
+      "ageMin": 12,
+      "ageMax": 18,
+      "details": {
+        "ar": {
+          "description": "فهم المعادلات والتفاعلات بالعقل لا بالحفظ.",
+          "durationText": "طوال الفصل الدراسي",
+          "scheduleText": "حصتان أسبوعيًا",
+          "studyModeText": "تعليم مباشر عن بُعد، بمتابعة فردية"
+        },
+        "en": {
+          "description": "Understanding equations and reactions rather than memorising.",
+          "durationText": "Throughout the term",
+          "scheduleText": "2 sessions weekly",
+          "studyModeText": "Live online, with individual follow-up"
+        }
+      }
+    },
+    {
+      "stageCode": "secondary",
+      "subjectCode": "biology",
+      "slug": "secondary-biology",
+      "titleAr": "الأحياء",
+      "titleEn": "Biology",
+      "stageCodes": [
+        "primary",
+        "middle",
+        "secondary"
+      ],
+      "gradeCodes": [
+        "grade-1",
+        "grade-2",
+        "grade-3",
+        "grade-4",
+        "grade-5",
+        "grade-6",
+        "grade-7",
+        "grade-8",
+        "grade-9",
+        "grade-10",
+        "grade-11",
+        "grade-12"
+      ],
+      "ageMin": 6,
+      "ageMax": 18,
+      "details": {
+        "ar": {
+          "description": "شرح مبسّط بالرسومات وربط المعلومات لسهولة الفهم.",
+          "durationText": "طوال الفصل الدراسي",
+          "scheduleText": "حصة إلى حصتان أسبوعيًا",
+          "studyModeText": "تعليم مباشر عن بُعد"
+        },
+        "en": {
+          "description": "Clear visual explanations connecting concepts.",
+          "durationText": "Throughout the term",
+          "scheduleText": "1–2 sessions weekly",
+          "studyModeText": "Live online"
+        }
+      }
+    },
+    {
+      "stageCode": "secondary",
+      "subjectCode": "mathematics",
+      "slug": "secondary-mathematics",
+      "titleAr": "الرياضيات – المرحلة الثانوية",
+      "titleEn": "Mathematics – Secondary"
+    },
+    {
+      "stageCode": "secondary",
+      "subjectCode": "arabic",
+      "slug": "secondary-arabic",
+      "titleAr": "اللغة العربية – المرحلة الثانوية",
+      "titleEn": "Arabic – Secondary"
+    },
+    {
+      "stageCode": "secondary",
+      "subjectCode": "english",
+      "slug": "secondary-english",
+      "titleAr": "اللغة الإنجليزية – المرحلة الثانوية",
+      "titleEn": "English – Secondary"
+    },
+    {
+      "stageCode": "university",
+      "subjectCode": "university-support",
+      "slug": "university-subjects",
+      "titleAr": "شرح المواد الجامعية وتبسيط المحاضرات",
+      "titleEn": "University subject support and lecture clarification",
+      "details": {
+        "ar": {
+          "description": "تبسيط المحاضرات، دعم فهم التكليفات، ومراجعة قبل الامتحانات.",
+          "durationText": "حسب المادة وموعد الامتحان",
+          "scheduleText": "بالاتفاق مع الطالب",
+          "studyModeText": "تعليم مباشر عن بُعد، فردي"
+        },
+        "en": {
+          "description": "Lecture clarification, assignment understanding and pre-exam revision.",
+          "durationText": "According to subject and exam date",
+          "scheduleText": "By arrangement with the learner",
+          "studyModeText": "Live online, individual"
+        }
+      }
+    },
+    {
+      "stageCode": "university",
+      "subjectCode": "university-support",
+      "slug": "university-revision",
+      "titleAr": "مراجعات ما قبل الامتحانات الجامعية",
+      "titleEn": "University pre-exam revision",
+      "details": {
+        "ar": {
+          "description": "تبسيط المحاضرات، دعم فهم التكليفات، ومراجعة قبل الامتحانات.",
+          "durationText": "حسب المادة وموعد الامتحان",
+          "scheduleText": "بالاتفاق مع الطالب",
+          "studyModeText": "تعليم مباشر عن بُعد، فردي"
+        },
+        "en": {
+          "description": "Lecture clarification, assignment understanding and pre-exam revision.",
+          "durationText": "According to subject and exam date",
+          "scheduleText": "By arrangement with the learner",
+          "studyModeText": "Live online, individual"
+        }
+      }
+    },
+    {
+      "stageCode": "university",
+      "subjectCode": "university-support",
+      "slug": "university-assignments",
+      "titleAr": "دعم فهم التكليفات الجامعية",
+      "titleEn": "University assignment support",
+      "details": {
+        "ar": {
+          "description": "تبسيط المحاضرات، دعم فهم التكليفات، ومراجعة قبل الامتحانات.",
+          "durationText": "حسب المادة وموعد الامتحان",
+          "scheduleText": "بالاتفاق مع الطالب",
+          "studyModeText": "تعليم مباشر عن بُعد، فردي"
+        },
+        "en": {
+          "description": "Lecture clarification, assignment understanding and pre-exam revision.",
+          "durationText": "According to subject and exam date",
+          "scheduleText": "By arrangement with the learner",
+          "studyModeText": "Live online, individual"
+        }
+      }
+    },
+    {
+      "stageCode": "foundation",
+      "subjectCode": "foundation-skills",
+      "slug": "kg-literacy-numeracy",
+      "titleAr": "تأسيس القراءة والكتابة والحساب لكي جي",
+      "titleEn": "Kindergarten reading, writing and numeracy foundation"
+    },
+    {
+      "stageCode": null,
+      "subjectCode": null,
+      "slug": "final-exam-revision",
+      "titleAr": "المراجعة النهائية قبل الامتحانات",
+      "titleEn": "Final exam revision"
+    },
+    {
+      "stageCode": null,
+      "subjectCode": null,
+      "slug": "intensive-exam-practice",
+      "titleAr": "حل أسئلة الامتحانات والتدريب المكثف",
+      "titleEn": "Intensive exam question practice"
+    },
+    {
+      "stageCode": null,
+      "subjectCode": null,
+      "slug": "subject-support",
+      "titleAr": "كورس تقوية في مادة معينة",
+      "titleEn": "Subject-specific learning support"
+    },
+    {
+      "stageCode": null,
+      "subjectCode": null,
+      "slug": "daily-homework",
+      "titleAr": "متابعة الواجبات اليومية",
+      "titleEn": "Daily homework support"
+    }
+  ],
+  "contact": {
+    "academyNameAr": "أكاديمية براعم المستقبل أون لاين",
+    "academyNameEn": "Future Buds Academy Online",
+    "officialPhone": "+201037631136",
+    "whatsappPhone": null,
+    "email": null,
+    "hours": {
+      "ar": "من السبت إلى الخميس، من 9 صباحًا إلى 10 مساءً بتوقيت مصر. الجمعة إجازة، ويُردّ على الرسائل في اليوم التالي بإذن الله. يتم تنسيق مواعيد الحصص مع ولي الأمر حسب توقيت الدولة.",
+      "en": "Saturday to Thursday, 9 AM–10 PM Egypt time. Friday is a day off; messages are answered the following day. Lesson times are arranged with guardians according to their time zone."
+    }
+  },
+  "socials": [
+    {
+      "platform": "facebook",
+      "url": "https://www.facebook.com/share/14zyrWth2zr/",
+      "enabled": true,
+      "sortOrder": 0
+    },
+    {
+      "platform": "instagram",
+      "url": "https://www.instagram.com/layn17311?bqrl=NmQzdjByZnUwMnVt",
+      "enabled": true,
+      "sortOrder": 10
+    }
+  ],
+  "templates": [
+    {
+      "purpose": "PUBLIC_CONTACT",
+      "locale": "ar",
+      "content": "السلام عليكم، أود الاستفسار عن برامج أكاديمية براعم المستقبل وتفاصيل الحصة التجريبية."
+    },
+    {
+      "purpose": "PUBLIC_CONTACT",
+      "locale": "en",
+      "content": "Hello, I would like to ask about Future Buds Academy programs and trial lesson details."
+    },
+    {
+      "purpose": "REGISTRATION_FOLLOWUP",
+      "locale": "ar",
+      "content": "السلام عليكم، معكم أكاديمية براعم المستقبل. شكرًا لتسجيل طلب الطالب {studentName}، الصف {grade}، المادة {subject}. نتواصل معكم لتأكيد التفاصيل وتنسيق الحصة التجريبية."
+    },
+    {
+      "purpose": "REGISTRATION_FOLLOWUP",
+      "locale": "en",
+      "content": "Hello, this is Future Buds Academy. Thank you for registering {studentName}, grade {grade}, subject {subject}. We are contacting you to confirm the details and arrange the trial lesson."
+    },
+    {
+      "purpose": "INQUIRY_FOLLOWUP",
+      "locale": "ar",
+      "content": "السلام عليكم {name}، معكم أكاديمية براعم المستقبل. شكرًا لاستفساركم عن {topic}. يسعدنا مساعدتكم."
+    },
+    {
+      "purpose": "INQUIRY_FOLLOWUP",
+      "locale": "en",
+      "content": "Hello {name}, this is Future Buds Academy. Thank you for your inquiry about {topic}. We are happy to help."
+    }
+  ]
+}

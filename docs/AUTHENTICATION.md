@@ -82,3 +82,30 @@ work, implemented continuously as features are built.
 References: https://better-auth.com/docs/reference/options
 https://better-auth.com/docs/reference/security
 https://better-auth.com/docs/authentication/email-password
+
+## Explicit owner credential changes from private configuration
+The runtime continues to authenticate against the Better Auth password hash
+and database sessions. It does not compare a plaintext environment password
+on requests or automatically overwrite credentials on deployment.
+
+For local maintenance, stop the app, take and verify a private backup, and
+temporarily add `FUTURE_BUDS_ADMIN_EMAIL` and `FUTURE_BUDS_ADMIN_PASSWORD` to
+the ignored .env (14–128 characters; use a strong unique password).
+Run `npm run db:generate`, then
+`node scripts/sync-admin-credentials.mjs local --preview` and, after verifying
+the target, `node scripts/sync-admin-credentials.mjs local --apply`.
+Preview never writes. The single fixed owner is created only when no users
+exist, or updated in place. Email/password changes and session revocation
+are transactional with an audit event. Identical values do nothing. An
+unexpected or deactivated account configuration is refused. No credentials
+are printed. Remove the temporary password from .env afterwards (login
+still works); keep it in a password manager. Restart and test login.
+
+For production, run the same command with `production` instead of `local`
+only from a verified private maintenance shell with the app stopped,
+migrations applied, a verified backup, and the approved production
+runtime DB/auth settings and temporary credential inputs injected as server
+environment variables. No local .env or development database is used.
+Remove the temporary credential inputs before starting the app. Never add
+this command to deployment hooks, build or startup. Actual Hostinger
+maintenance-shell support and production procedure still require validation.

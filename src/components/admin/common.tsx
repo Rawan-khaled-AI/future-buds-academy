@@ -20,13 +20,13 @@ export function useLoad<T>(load:()=>Promise<T>,locale:Locale) {
 }
 export function Notice({locale,loading,error,refresh}: {locale:Locale;loading:boolean;error:string;refresh?:()=>void}) {
   if(loading)return <p role="status" className="ad-muted ad-loading">{t(locale,"جارٍ التحميل…","Loading…")}</p>;
-  return error?<div className="ad-alert" role="alert">{error}{refresh&&<button onClick={refresh}>{t(locale,"إعادة المحاولة","Retry")}</button>}</div>:null;
+  return error?<div className="ad-alert" role="alert">{error}{refresh&&<button type="button" onClick={refresh}>{t(locale,"إعادة المحاولة","Retry")}</button>}</div>:null;
 }
 export function Pager({locale,page,total,limit,onChange}: {locale:Locale;page:number;total:number;limit:number;onChange:(page:number)=>void}) {
   const count=Math.max(1,Math.ceil(total/limit));
   return <div className="ad-pager"><span>{t(locale,"الإجمالي","Total")}: {total} · {page} / {count}</span><div>
-    <button disabled={page<=1} onClick={()=>onChange(page-1)}>{t(locale,"السابق","Previous")}</button>
-    <button disabled={page>=count||page>=1000} onClick={()=>onChange(page+1)}>{t(locale,"التالي","Next")}</button></div></div>;
+    <button type="button" disabled={page<=1} onClick={()=>onChange(page-1)}>{t(locale,"السابق","Previous")}</button>
+    <button type="button" disabled={page>=count||page>=1000} onClick={()=>onChange(page+1)}>{t(locale,"التالي","Next")}</button></div></div>;
 }
 export function Empty({locale}: {locale:Locale}) {return <div className="ad-empty">{t(locale,"لا توجد بيانات لعرضها حاليًا.","No records to display yet.")}</div>;}
 export function Panel({children}: {children:ReactNode}){return <section className="ad-panel">{children}</section>;}

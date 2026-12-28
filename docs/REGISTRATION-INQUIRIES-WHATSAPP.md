@@ -43,7 +43,7 @@ Example shape (synthetic only; IDs must refer to real active records):
   "stageId": "active-stage-id",
   "gradeId": "active-grade-id",
   "guardianName": null,
-  "guardianPhone": null,
+  "guardianPhone": "+201000000000",
   "whatsappPhone": "+201000000000",
   "notes": null,
   "courseId": null,
@@ -54,8 +54,9 @@ Example shape (synthetic only; IDs must refer to real active records):
 ```
 Required student name, exactly one of ageYears (integer 4–120) or ageGroup
 (provisional values 4-6, 7-11, 12-14, 15-17, 18+), active stage, active
-grade if stage has active grades; guardian name/phone and notes optional
-(notes max 1000). Age-group boundary choice is an implementation default,
+grade if stage has active grades, guardian/adult learner telephone and WhatsApp
+contact number; guardian name and notes optional (notes max 1000). Both
+contact numbers may be identical when the telephone is registered on WhatsApp. Age-group boundary choice is an implementation default,
 not approved final UI; using exact age alone avoids arbitrary labels.
 Adults may self-consent only if age >=18 or 18+ and approved adult text exists.
 No date of birth, email, region, arbitrary subject, study mode or schedule.
@@ -68,9 +69,9 @@ The system does not guarantee a confirmed class booking.
 
 ### POST inquiries
 
-Required requestToken (UUID), locale, name, topic, message (max 4000).
-Optional phone, whatsappPhone, both in international format. Both may be
-absent. No email, no student account. Show the approved privacy notice before
+Required requestToken (UUID), locale, name, topic, message (max 4000), and
+phone in international format. whatsappPhone remains optional and is not
+inferred from the telephone. No email, no student account. Show the approved privacy notice before
 submitting; inquiry schema does not store a registration consent record.
 Confirmation after save must not promise a WhatsApp reply if no WhatsApp
 number was supplied. No automatic email notification is implemented (not
@@ -180,3 +181,7 @@ Verify on chosen Hostinger plan; backups/restore, privilege boundaries, provider
 resource limits, rate limit tuning and retention need release testing.
 Next step: media uploads/durability, then admin UI and client-approved public UI.
 SEO, accessibility, security/performance testing and delivery remain ongoing.
+
+## Telephone requirement amendment (2026-12-28)
+
+The project developer requested a mandatory phone number in both public forms before release. The browser and API require an internationally formatted contact phone for all new registrations and inquiries. WhatsApp remains required for registrations, optional for inquiries. Missing contact phones are rejected before a database write. Existing nullable database columns and admin correction contracts remain unchanged to preserve historical data. No migration or backfill. The phone format check is not verification of ownership or reachability. Confirm the final client-approved privacy notice accurately describes the mandatory telephone fields and inquiry collection before live launch. Do not silently edit an already accepted privacy version.

@@ -7,7 +7,7 @@ import {Notice,Panel,useLoad,useAction,Feedback} from "./common";
 import {Requests} from "./requests";
 import {ContentManager} from "./content";
 import {MediaManager} from "./media";
-import {SettingsManager} from "./settings";
+import {OfficialLogo} from "@/components/public/layout/official-logo";
 
 function Overview({locale}: {locale:Locale}){
   const load=useCallback(()=>adminRequest<{registrations:number;newRegistrations:number;inquiries:number;newInquiries:number}>("/api/admin/requests/overview"),[]);
@@ -15,7 +15,7 @@ function Overview({locale}: {locale:Locale}){
   const metrics=[["registrations","طلبات التسجيل","Registrations","registrations"],["newRegistrations","طلبات جديدة","New registrations","registrations"],["inquiries","الاستفسارات","Inquiries","inquiries"],["newInquiries","استفسارات جديدة","New inquiries","inquiries"]] as const;
   return <div className="ad-stack"><Notice locale={locale} {...result}/>
     <div className="ad-metrics">{metrics.map(([key,ar,en,section])=><a className="ad-metric ad-panel" href={"/"+locale+"/admin/"+section} key={key}><span>{t(locale,ar,en)}</span><strong>{result.data?result.data[key]:"—"}</strong><span className="ad-metric-link">{t(locale,"عرض الطلبات","View requests")} <span aria-hidden="true">{locale==="ar"?"←":"→"}</span></span></a>)}</div>
-    <Panel><h2>{t(locale,"إدارة الموقع","Manage website")}</h2><div className="ad-quick">{(["courses","teachers","pages","media","settings","templates","privacy"] as Section[]).map(s=><a className="ad-quick-link" href={"/"+locale+"/admin/"+s} key={s}>{sectionTitle(locale,s)}<span aria-hidden="true">{locale==="ar"?"←":"→"}</span></a>)}</div></Panel>
+    <Panel><h2>{t(locale,"إدارة الموقع","Manage website")}</h2><div className="ad-quick">{(["courses","teachers","pages","media","settings","socials","reviews","subjects"] as Section[]).map(s=><a className="ad-quick-link" href={"/"+locale+"/admin/"+s} key={s}>{sectionTitle(locale,s)}<span aria-hidden="true">{locale==="ar"?"←":"→"}</span></a>)}</div></Panel>
   </div>;
 }
 export function AdminDashboard({locale,section,adminName}:{locale:Locale;section:Section;adminName:string}){
@@ -32,7 +32,7 @@ export function AdminDashboard({locale,section,adminName}:{locale:Locale;section
   return <div className="ad-admin ad-shell">
     <a href="#ad-main" className="ad-skip">{t(locale,"تخطي إلى المحتوى","Skip to content")}</a>
     <aside className={"ad-sidebar"+(open?" ad-open":"")} id="ad-navigation">
-      <a className="ad-brand" href={link("overview")}><div className="ad-mark" aria-hidden="true">FB</div><div><strong>{t(locale,"براعم المستقبل","Future Buds")}</strong><small>{t(locale,"لوحة الإدارة","Administration")}</small></div></a>
+      <a className="ad-brand" href={link("overview")}><div className="ad-mark" aria-hidden="true"><OfficialLogo label=""/></div><div><strong>{t(locale,"براعم المستقبل","Future Buds")}</strong><small>{t(locale,"لوحة الإدارة","Administration")}</small></div></a>
       <nav aria-label={t(locale,"قائمة الإدارة","Administration navigation")}>{groups.map(g=><div className="ad-nav-group" key={g.label[1]}><p>{t(locale,g.label[0],g.label[1])}</p>{g.items.map(([id,ar,en])=><a href={link(id)} key={id} aria-current={id===section?"page":undefined} className={id===section?"ad-current":""}><span>{t(locale,ar,en)}</span>{id===section&&<span aria-hidden="true" className="ad-nav-dot"/>}</a>)}</div>)}</nav>
     </aside>
     <div className="ad-workspace">
@@ -41,7 +41,7 @@ export function AdminDashboard({locale,section,adminName}:{locale:Locale;section
       <main id="ad-main" className="ad-main" tabIndex={-1}>
         <div className="ad-heading"><div><p className="ad-muted">{t(locale,"لوحة الإدارة","Administration")}</p><h1>{sectionTitle(locale,section)}</h1></div></div>
         <Feedback error={action.error} success=""/>
-        {section==="overview"?<Overview locale={locale}/>:section==="registrations"||section==="inquiries"?<Requests locale={locale} resource={section}/>:section==="media"?<MediaManager locale={locale}/>:section==="templates"||section==="privacy"?<SettingsManager locale={locale} section={section}/>:<ContentManager key={section} locale={locale} resource={section}/>}
+        {section==="overview"?<Overview locale={locale}/>:section==="registrations"||section==="inquiries"?<Requests locale={locale} resource={section}/>:section==="media"?<MediaManager locale={locale}/>:<ContentManager key={section} locale={locale} resource={section}/>}
       </main>
     </div>
   </div>;

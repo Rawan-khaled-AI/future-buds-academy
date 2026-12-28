@@ -1,13 +1,28 @@
 import "server-only";
 
 import { z } from "zod";
+import { isFixedPage, isFixedTaxonomy } from "@/lib/admin/edit-policy";
 import { AppError } from "@/lib/app-error";
 import { getDatabase } from "@/server/database/client";
 import type { Prisma } from "@/generated/prisma/client";
 import {
   stageSchema, gradeSchema, subjectSchema, courseSchema, teacherSchema, reviewSchema, pageSchema,
-  contactSchema, socialSchema, type Resource, type Paging,
+  contactSchema, socialSchema, teacherActionSchema, type Resource, type Paging,
 } from "./schemas";
+
+import { MEDIA_DRIVER, MEDIA_MIME } from "@/server/media/config";
+
+async function imageFields(tx: Prisma.TransactionClient, imageId: string | null | undefined) {
+  if (imageId === undefined) return {};
+  if (imageId !== null) {
+    const media = await tx.media.findFirst({where: {
+      id: imageId, driver: MEDIA_DRIVER, mimeType: MEDIA_MIME,
+      payload: {isNot: null}, altAr: {not: null}, altEn: {not: null},
+    }, select: {altAr: true, altEn: true}});
+    if (!media?.altAr?.trim() || !media?.altEn?.trim()) throw new AppError("VALIDATION_ERROR");
+  }
+  return {imageId};
+}
 
 const locales = ["ar", "en"] as const;
 function parse<T>(schema: z.ZodType<T>, input: unknown): T {
@@ -20,7 +35,7 @@ const requireUnchanged = (valid: boolean) => { if (!valid) throw new AppError("C
 
 async function saveCourse(tx: Prisma.TransactionClient, id: string | undefined, input: unknown) {
   const data = parse(courseSchema, input);
-  const previous = id ? await tx.course.findUniqueOrThrow({ where: { id }, include: { translations: true } }) : null;
+  const previous = id ? await tx.course.findUniqueOrThrow({ where: { id }, include: { translations: true, teachers: true } }) : null;
   if (previous) {
     // Stable slugs remain immutable even after archiving.
     requireUnchanged(previous.translations.every((row) => row.slug === data.translations[row.locale].slug));
@@ -36,11 +51,12 @@ async function saveCourse(tx: Prisma.TransactionClient, id: string | undefined, 
     grades.every((grade) => data.stageIds.includes(grade.stageId)));
   if (data.status === "PUBLISHED") {
     requireValid([...subjects, ...stages, ...grades].every((row) => row.active) &&
-      teachers.every((teacher) => teacher.status === "PUBLISHED"));
+      teachers.every((teacher) => teacher.status === "PUBLISHED" ||
+        (previous?.status === "PUBLISHED" && previous.teachers.some(link => link.teacherId === teacher.id))));
   }
 
   const fields = {
-    status: data.status, sortOrder: data.sortOrder, price: data.price,
+    ...await imageFields(tx, data.imageId), status: data.status, sortOrder: data.sortOrder, price: data.price,
     currency: data.currency, showPrice: data.showPrice, ageMin: data.ageMin, ageMax: data.ageMax,
   };
   const saved = id
@@ -78,7 +94,7 @@ async function saveCourse(tx: Prisma.TransactionClient, id: string | undefined, 
 
 async function saveTeacher(tx: Prisma.TransactionClient, id: string | undefined, input: unknown) {
   const data = parse(teacherSchema, input);
-  const fields = { status: data.status, sortOrder: data.sortOrder };
+  const fields = { ...await imageFields(tx, data.imageId), status: data.status, sortOrder: data.sortOrder };
   const saved = id ? await tx.teacher.update({ where: { id }, data: fields })
     : await tx.teacher.create({ data: fields });
   for (const locale of locales) {
@@ -95,7 +111,7 @@ async function saveReview(tx: Prisma.TransactionClient, id: string | undefined, 
   const data = parse(reviewSchema, input);
   const fields = {
     status: data.status, sortOrder: data.sortOrder,
-    approvedFirstName: data.approvedFirstName, permissionConfirmed: data.permissionConfirmed,
+    ...await imageFields(tx, data.imageId), approvedFirstName: data.approvedFirstName, permissionConfirmed: data.permissionConfirmed,
   };
   const saved = id ? await tx.testimonial.update({ where: { id }, data: fields })
     : await tx.testimonial.create({ data: fields });
@@ -111,6 +127,7 @@ async function saveReview(tx: Prisma.TransactionClient, id: string | undefined, 
 
 async function savePage(tx: Prisma.TransactionClient, id: string | undefined, input: unknown) {
   const data = parse(pageSchema, input);
+  if (isFixedPage(data.pageKey, data.blockKey)) throw new AppError("FORBIDDEN");
   if (id) {
     const existing = await tx.pageBlock.findUniqueOrThrow({ where: { id } });
     requireUnchanged(existing.pageKey === data.pageKey && existing.blockKey === data.blockKey);
@@ -168,6 +185,7 @@ async function saveTaxonomy(tx: Prisma.TransactionClient, resource: "stages" | "
 
 /** Caller must be server-authorized; actorId comes from requireAdmin, never body. */
 export async function saveAdminContent(actorId: string, resource: Resource, id: string | undefined, input: unknown) {
+  if (isFixedTaxonomy(resource)) throw new AppError("FORBIDDEN");
   return getDatabase().$transaction(async (tx) => {
     let savedId: string;
     switch (resource) {
@@ -182,6 +200,9 @@ export async function saveAdminContent(actorId: string, resource: Resource, id: 
         const key = "academy-contact";
         if (id) {
           requireValid(id === key);
+          const prior = await tx.siteSetting.findUniqueOrThrow({ where: { key } });
+          const names = z.object({academyNameAr: z.string(), academyNameEn: z.string()}).parse(prior.value);
+          if (names.academyNameAr !== value.academyNameAr || names.academyNameEn !== value.academyNameEn) throw new AppError("FORBIDDEN");
           await tx.siteSetting.update({ where: { key }, data: { value } });
         } else {
           await tx.siteSetting.create({ data: { key, value } });
@@ -205,6 +226,31 @@ export async function saveAdminContent(actorId: string, resource: Resource, id: 
       actorId, action: id ? "CONTENT_UPDATE" : "CONTENT_CREATE", entityType: resource, entityId: savedId,
     } });
     return { id: savedId };
+  }, { isolationLevel: "Serializable", timeout: 10_000, maxWait: 5_000 });
+}
+
+/** Teacher-only lifecycle; keep existing course links on hide and keep shared media on delete. */
+export async function changeTeacherPublication(actorId: string, id: string, input: unknown) {
+  const { action } = parse(teacherActionSchema, input);
+  return getDatabase().$transaction(async tx => {
+    const teacher = await tx.teacher.findUnique({ where: { id }, include: { translations: true } });
+    if (!teacher) throw new AppError("NOT_FOUND");
+    if (action === "delete") {
+      // The existing foreign keys cascade teacher translations and course links only.
+      await tx.teacher.delete({ where: { id } });
+    } else {
+      if (action === "publish") {
+        requireValid(["ar", "en"].every(locale =>
+          teacher.translations.some(item => item.locale === locale && Boolean(item.name.trim()))));
+        await imageFields(tx, teacher.imageId);
+      }
+      await tx.teacher.update({ where: { id }, data: { status: action === "hide" ? "ARCHIVED" : "PUBLISHED" } });
+    }
+    await tx.auditEvent.create({ data: {
+      actorId, action: action === "delete" ? "CONTENT_DELETE" : action === "hide" ? "CONTENT_HIDE" : "CONTENT_PUBLISH",
+      entityType: "teachers", entityId: id,
+    } });
+    return { id };
   }, { isolationLevel: "Serializable", timeout: 10_000, maxWait: 5_000 });
 }
 

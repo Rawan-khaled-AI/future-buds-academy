@@ -92,14 +92,8 @@ describe("durable media against local MariaDB", () => {
   it("protects referenced images, detaches and deletes payload with audit",async () => {
     expect((await action({action:"delete",confirmed:true})).status).toBe(409);
     expect((await action({action:"detach",target:"teacher",targetId:teacherId})).status).toBe(200);
-    // If a real local logo already exists, never overwrite it in a fixture.
-    const state = await db.mediaStorageState.findUniqueOrThrow({where:{id:1}});
-    if (!state.logoId) {
-      expect((await action({action:"attach",target:"logo"})).status).toBe(200);
-      expect((await publicGet()).status).toBe(200);
-      expect((await action({action:"delete",confirmed:true})).status).toBe(409);
-      expect((await action({action:"detach",target:"logo"})).status).toBe(200);
-    }
+    expect((await action({action:"attach",target:"logo"})).status).toBe(403);
+    expect((await action({action:"detach",target:"logo"})).status).toBe(403);
     expect((await action({action:"delete",confirmed:false})).status).toBe(400);
     expect((await action({action:"delete",confirmed:true})).status).toBe(200);
     expect(await db.mediaPayload.count({where:{mediaId}})).toBe(0);

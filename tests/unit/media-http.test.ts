@@ -28,6 +28,12 @@ describe("media HTTP boundary", () => {
     expect((await handleMediaCollection(upload(origin,"true",String(MAX_INPUT_BYTES+1)))).status).toBe(400);
     expect(mocks.optimize).not.toHaveBeenCalled();
   });
+  it("denies changing the official logo",async () => {
+    for (const action of ["attach","detach"]) {
+      const req = new Request(origin,{method:"POST",headers:{origin,"content-type":"application/json"},body:JSON.stringify({action,target:"logo"})});
+      expect((await handleMediaItem(req,"media-id")).status).toBe(403);
+    }
+  });
   it("uses authenticated actor; returns no-store",async () => {
     const result = await handleMediaCollection(upload());
     expect(result.status).toBe(201);

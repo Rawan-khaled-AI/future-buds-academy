@@ -36,14 +36,16 @@ function getServerPreference(): ThemePreference {
   return "system";
 }
 
-function applyTheme(preference: ThemePreference) {
-  const resolvedTheme =
-    preference === "system"
-      ? window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light"
-      : preference;
+function resolveTheme(preference: ThemePreference): "light" | "dark" {
+  return preference === "system"
+    ? window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light"
+    : preference;
+}
 
+function applyTheme(preference: ThemePreference) {
+  const resolvedTheme = resolveTheme(preference);
   const root = document.documentElement;
 
   root.classList.remove("light", "dark");
@@ -76,6 +78,24 @@ function subscribe(callback: () => void) {
   };
 }
 
+function subscribeResolvedTheme(callback: () => void) {
+  const unsubscribe = subscribe(callback);
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  media.addEventListener("change", callback);
+  return () => {
+    unsubscribe();
+    media.removeEventListener("change", callback);
+  };
+}
+
+function getResolvedTheme() {
+  return resolveTheme(getPreference());
+}
+
+function getServerResolvedTheme(): null {
+  return null;
+}
+
 export function useThemePreference() {
   const theme = useSyncExternalStore(
     subscribe,
@@ -83,7 +103,12 @@ export function useThemePreference() {
     getServerPreference,
   );
 
-  return { theme, setTheme };
+  const resolvedTheme = useSyncExternalStore(
+    subscribeResolvedTheme,
+    getResolvedTheme,
+    getServerResolvedTheme,
+  );
+  return { theme, resolvedTheme, setTheme };
 }
 
 const themeScript = `

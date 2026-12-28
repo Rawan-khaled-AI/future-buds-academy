@@ -5,6 +5,7 @@ import { getDatabase } from "@/server/database/client";
 import { getDatabaseConfiguration } from "@/server/database/config";
 import { adminAuthPost } from "@/server/auth/http";
 import { loginBucketKey } from "@/server/auth/rate-limit";
+import { stageSchema, gradeSchema } from "@/server/content/schemas";
 import { handleAdminContent, handlePublicContent } from "@/server/content/http";
 
 const config = getDatabaseConfiguration();
@@ -32,6 +33,12 @@ function request(resource: string, method = "GET", data?: unknown, id?: string, 
   });
 }
 async function create(resource: Collection, data: unknown) {
+  if (resource === "stages" || resource === "grades") {
+    expect((await handleAdminContent(request(resource, "POST", data), resource)).status).toBe(403);
+    const row = resource === "stages" ? await db.educationStage.create({data:stageSchema.parse(data)}) : await db.grade.create({data:gradeSchema.parse(data)});
+    created[resource].push(row.id);
+    return row.id;
+  }
   const response = await handleAdminContent(request(resource, "POST", data), resource);
   expect(response.status).toBe(201);
   const result = await response.json() as { id: string };
@@ -88,7 +95,7 @@ describe("fully guarded content services on local MariaDB", () => {
     const otherGradeId = await create("grades", { ...base, code: "other-grade-" + marker, stageId: otherStageId });
     const subjectId = await create("subjects", { ...base, code: "subject-" + marker });
     const teacherId = await create("teachers", {
-      status: "PUBLISHED", translations: { ar: { name: "معلم تجريبي" }, en: { name: "Synthetic teacher" } },
+      status: "PUBLISHED", translations: { ar: { name: "معلم تجريبي " + marker }, en: { name: "Synthetic teacher " + marker } },
     });
     const slug = "test-" + marker;
     const course = {
@@ -112,6 +119,10 @@ describe("fully guarded content services on local MariaDB", () => {
     expect(result.items[0]).not.toHaveProperty("price");
     expect(result.items[0].alternateSlugs.ar).toBe("دورة-" + marker);
     expect((await (await publicGet("courses", { locale: "en", subjectId, age: "10" })).json()).total).toBe(0);
+    expect((await (await publicGet("courses", { locale: "en", subjectId, ageGroup: "6-12" })).json()).total).toBe(1);
+    expect((await (await publicGet("courses", { locale: "en", subjectId, ageGroup: "12-15" })).json()).total).toBe(0);
+    expect((await publicGet("courses", { locale: "en", age: "6", ageGroup: "6-12" })).status).toBe(400);
+    expect((await publicGet("courses", { locale: "en", slug, ageGroup: "6-12" })).status).toBe(400);
 
     expect((await handleAdminContent(request("courses", "PUT", { ...published, showPrice: true }, id), "courses")).status).toBe(200);
     const shown = await (await publicGet("courses", { locale: "en", slug })).json();
@@ -119,11 +130,31 @@ describe("fully guarded content services on local MariaDB", () => {
     expect((await handleAdminContent(request("courses", "PUT", {
       ...published, translations: { ...published.translations, en: { slug: "changed-" + marker, title: "Changed" } },
     }, id), "courses")).status).toBe(409);
-    expect((await handleAdminContent(request("stages", "PUT", { ...base, active: false }, stageId), "stages")).status).toBe(409);
+    expect((await handleAdminContent(request("stages", "PUT", { ...base, active: false }, stageId), "stages")).status).toBe(403);
 
-    expect((await handleAdminContent(request("courses", "PUT", { ...published, status: "ARCHIVED" }, id), "courses")).status).toBe(200);
+    const teacherAction = (action: string, confirmed = true) =>
+      handleAdminContent(request("teachers", "PATCH", {action, confirmed}, teacherId), "teachers");
+    expect((await teacherAction("delete", false)).status).toBe(400);
+    expect((await teacherAction("hide")).status).toBe(200);
+    expect((await db.teacher.findUniqueOrThrow({where:{id:teacherId}})).status).toBe("ARCHIVED");
+    expect(await db.courseTeacher.count({where:{courseId:id,teacherId}})).toBe(1);
+    for (const locale of ["ar","en"]) {
+      expect((await (await publicGet("teachers", {locale,q:marker})).json()).total).toBe(0);
+    }
+    expect((await (await publicGet("courses", {locale:"en",slug})).json()).items[0].teachers).toEqual([]);
+    expect((await handleAdminContent(request("courses", "PUT", published, id), "courses")).status).toBe(200);
+    expect((await teacherAction("publish")).status).toBe(200);
+    expect((await (await publicGet("teachers", {locale:"en",q:marker})).json()).total).toBe(1);
+    expect((await (await publicGet("courses", {locale:"en",slug})).json()).items[0].teachers[0].id).toBe(teacherId);
+    expect((await teacherAction("delete")).status).toBe(200);
+    expect(await db.teacher.findUnique({where:{id:teacherId}})).toBeNull();
+    expect(await db.teacherTranslation.count({where:{teacherId}})).toBe(0);
+    expect(await db.courseTeacher.count({where:{teacherId}})).toBe(0);
+    expect((await publicGet("courses", {locale:"en",slug})).status).toBe(200);
+    expect(await db.auditEvent.count({where:{actorId,entityId:teacherId,action:"CONTENT_DELETE"}})).toBe(1);
+    expect((await handleAdminContent(request("courses", "PUT", { ...published, teacherIds: [], status: "ARCHIVED" }, id), "courses")).status).toBe(200);
     expect((await publicGet("courses", { locale: "en", slug })).status).toBe(404);
-    expect(await db.auditEvent.count({ where: { actorId, entityId: id } })).toBe(4);
+    expect(await db.auditEvent.count({ where: { actorId, entityId: id } })).toBe(5);
   });
 
   it("requires explicit permission before publishing reviews", async () => {

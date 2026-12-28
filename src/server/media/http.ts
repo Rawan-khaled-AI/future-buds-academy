@@ -112,7 +112,9 @@ export async function handleMediaItem(request: Request, key: string) {
       parse(deleteSchema, body);
       return response(await deleteImage(admin.id, id));
     }
-    return response(await linkImage(admin.id, id, parse(linkSchema, body)));
+    const link = parse(linkSchema, body);
+    if (link.target === "logo") throw new AppError("FORBIDDEN");
+    return response(await linkImage(admin.id, id, link));
   } catch (error) { return failure(error); }
 }
 export async function handlePublicMedia(request: Request, key: string) {

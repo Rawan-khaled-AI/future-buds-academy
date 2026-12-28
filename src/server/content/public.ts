@@ -1,4 +1,5 @@
 import "server-only";
+import {ageBandBounds} from "@/lib/public/age-bands";
 
 import { academyWhatsAppPhone } from "@/server/config/academy";
 import { getDatabase } from "@/server/database/client";
@@ -58,6 +59,14 @@ export async function listPublicCourses(query: PublicCourseQuery) {
     { OR: [{ ageMin: null }, { ageMin: { lte: query.age } }] },
     { OR: [{ ageMax: null }, { ageMax: { gte: query.age } }] },
   );
+  if(query.ageGroup){
+    const [min,max]=ageBandBounds(query.ageGroup);
+    and.push(
+      {OR:[{ageMin:{not:null}},{ageMax:{not:null}}]},
+      {OR:[{ageMin:null},{ageMin:{lte:max}}]},
+      {OR:[{ageMax:null},{ageMax:{gte:min}}]},
+    );
+  }
   const where: Prisma.CourseWhereInput = { AND: and };
   const records = await db.course.findMany({
     where, ...bounds(query), orderBy: order,
@@ -111,9 +120,9 @@ export async function listPublicReviews(locale: Locale, query: Paging) {
   const where: Prisma.TestimonialWhereInput = { status: "PUBLISHED", permissionConfirmed: true,
     translations: { some: { locale, ...(query.q ? { text: { contains: query.q } } : {}) } } };
   const records = await db.testimonial.findMany({ where, ...bounds(query), orderBy: order,
-    include: { translations: { where: { locale } } } });
+    include: { translations: { where: { locale } }, image: {select: mediaSelect} } });
   return { items: records.flatMap((row) => row.translations.map((item) => ({
-    id: row.id, firstName: row.approvedFirstName, text: item.text,
+    id: row.id, firstName: row.approvedFirstName, text: item.text, image: publicImage(row.image, locale),
   }))), total: await db.testimonial.count({ where }) };
 }
 

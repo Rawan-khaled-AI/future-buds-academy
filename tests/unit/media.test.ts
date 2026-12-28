@@ -40,6 +40,9 @@ describe("media contracts", () => {
   it("validates explicit approval actions, references and opaque UUID", () => {
     expect(linkSchema.safeParse({action:"attach", target:"logo"}).success).toBe(true);
     expect(linkSchema.safeParse({action:"attach", target:"course"}).success).toBe(false);
+    expect(linkSchema.safeParse({action:"attach", target:"review",targetId:"review-1"}).success).toBe(true);
+    expect(linkSchema.safeParse({action:"attach", target:"review"}).success).toBe(false);
+    expect(linkSchema.safeParse({action:"attach", target:"review",targetId:"review-1",slot:"image"}).success).toBe(false);
     expect(linkSchema.safeParse({action:"attach", target:"teacher", targetId:"abc", slot:"image"}).success).toBe(false);
     expect(linkSchema.safeParse({action:"attach", target:"page", targetId:"abc", slot:"../../etc"}).success).toBe(false);
     expect(altSchema.safeParse({action:"alt", altAr:"", altEn:"x"}).success).toBe(false);

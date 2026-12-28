@@ -9,6 +9,8 @@
     "language": "Choose language"
   },
   "Theme": {
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode",
     "label": "Appearance",
     "light": "Light",
     "dark": "Dark",

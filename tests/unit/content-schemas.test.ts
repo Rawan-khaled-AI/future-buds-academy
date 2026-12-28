@@ -24,11 +24,17 @@ describe("content validation", () => {
     { gradeIds: ["x"] },
     { status: "PUBLISHED" },
     { actorId: "forged" },
-    { imageId: "unverified-storage" },
+    { imageId: "../unverified-storage" },
   ])("rejects invalid course configuration", (payload) => {
     expect(courseSchema.safeParse({ ...course, ...payload }).success).toBe(false);
   });
 
+  it("allows optional image IDs but never arbitrary URLs", () => {
+    expect(courseSchema.parse(course)).not.toHaveProperty("imageId");
+    expect(courseSchema.parse({...course,imageId:"image-1"}).imageId).toBe("image-1");
+    expect(courseSchema.parse({...course,imageId:null}).imageId).toBeNull();
+    expect(courseSchema.safeParse({...course,imageId:"https://example.invalid/image"}).success).toBe(false);
+  });
   it("accepts classified bilingual courses and decimal money without floating arithmetic", () => {
     const result = courseSchema.parse({
       ...course, status: "PUBLISHED", subjectIds: ["subject"], stageIds: ["stage"],
@@ -47,6 +53,8 @@ describe("content validation", () => {
     const input = { status: "PUBLISHED", translations: { ar: { text: "اختبار" }, en: { text: "Test" } } };
     expect(reviewSchema.safeParse(input).success).toBe(false);
     expect(reviewSchema.safeParse({ ...input, permissionConfirmed: true }).success).toBe(true);
+    expect(reviewSchema.safeParse({...input,imageId:"image-1"}).success).toBe(false);
+    expect(reviewSchema.safeParse({...input,imageId:"image-1",permissionConfirmed:true}).success).toBe(true);
   });
 
   it("allows only predefined page blocks and plain localized fields", () => {
